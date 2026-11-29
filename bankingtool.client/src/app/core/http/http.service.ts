@@ -13,9 +13,17 @@ import { LoaderService } from '../service/loader.service';
 })
 export class HttpService {
 
-  baseUrl = AppSettingsDto.baseUrl;
-  isEncryptionEnabled = AppSettingsDto.isEncryptionEnabled;
-  fieldsToEncrypt = AppSettingsDto.fieldsToEncrypt;
+  get baseUrl(): string {
+    return AppSettingsDto.baseUrl;
+  }
+
+  get isEncryptionEnabled(): string {
+    return AppSettingsDto.isEncryptionEnabled;
+  }
+
+  get fieldsToEncrypt(): string {
+    return AppSettingsDto.fieldsToEncrypt;
+  }
   constructor(private localStoreService: LocalStorageService,
     private notificationService: NotificationService, private authService: AuthService,
     private loaderService: LoaderService, private integrateService: IntegrateService
@@ -100,6 +108,7 @@ export class HttpService {
     let request: any = {
       method: requestObj.method, // *GET, POST, PUT, DELETE, etc.
       headers,
+      credentials: 'include',
       redirect: 'follow',
       referrerPolicy: 'no-referrer',
     };
@@ -110,11 +119,7 @@ export class HttpService {
   }
 
   getBaseHeaders() {
-    const token = this.localStoreService.getItem('accessToken');
     let base: any = {};
-    if (token) {
-      base['Authorization'] = `Bearer ${token}`
-    }
     if (AppSettingsDto.apiKey) {
       base['ApiKey'] = AppSettingsDto.apiKey;
     }
@@ -213,14 +218,8 @@ export class HttpService {
     const requestInit = this.getFetchObject(requestObj);
 
     return fetch(this.baseUrl + 'User/CreateToken', requestInit)
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.response.accessToken) {
-          this.localStoreService.setItem('accessToken', data.response.accessToken);
-          return true;
-        }
-        return false;
-      })
+      .then(res => res.ok)
+
       .catch(() => false);
   }
 }

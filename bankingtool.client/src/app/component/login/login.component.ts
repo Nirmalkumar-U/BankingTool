@@ -64,7 +64,6 @@ export class LoginComponent {
                 this.authService.setLoginState(true);
                 this.localStoreService.setAllData(result.response.claims);
                 this.localStoreService.setItem(ClaimKey.isLoggedIn, Constant.true);
-                this.localStoreService.setItem(ClaimKey.accessToken, result.response.accessToken);
 
                 this.indexedDbService.initDb(Constant.actionDBName, Constant.dbVersion,
                   Constant.actionTablePrimaryKey, Constant.actionTableName, Constant.actionCoumns).then(() => {

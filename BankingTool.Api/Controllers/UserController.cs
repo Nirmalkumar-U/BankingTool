@@ -46,15 +46,49 @@ namespace BankingTool.Api.Controllers
         }
 
         [HttpPost]
+        public IActionResult Logout()
+        {
+            Response.Cookies.Delete("accessToken", new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                IsEssential = true,
+                Path = "/"
+            });
+
+            return Ok(new { status = true });
+        }
+
+        [HttpPost]
         [ProducesResponseType(typeof(ResponseDto<TokenResponse>), 200)]
         [ProducesResponseType(typeof(ResponseDto<TokenResponse>), 400)]
         public async Task<IActionResult> CreateToken(CreateTokenRequestObject model)
         {
-            return await HandleRequestAsync<CreateTokenRequestObject, TokenResponse>(
+            var result = await HandleRequestAsync<CreateTokenRequestObject, TokenResponse>(
                 model,
                 ValidationRules.CreateTokenRequestRules,
                 () => _userService.CreateToken(model.Request.User, model.Request.Role.Id)
             );
+
+            if (result is OkObjectResult okResult &&
+                okResult.Value is ResponseDto<TokenResponse> tokenResult &&
+                tokenResult.Status &&
+                !string.IsNullOrEmpty(tokenResult.Response?.AccessToken))
+            {
+                Response.Cookies.Append("accessToken", tokenResult.Response.AccessToken, new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.None,
+                    IsEssential = true,
+                    Path = "/"
+                });
+
+                tokenResult.Response.AccessToken = string.Empty;
+            }
+
+            return result;
         }
 
         [HttpPost]

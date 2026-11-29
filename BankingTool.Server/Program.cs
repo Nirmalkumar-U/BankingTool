@@ -24,9 +24,14 @@ builder.Services.AddCors(opt =>
 {
     opt.AddPolicy("AllowAllOrigins", builder =>
     {
-        builder.AllowAnyOrigin()
+        builder.WithOrigins(
+                "https://localhost:55530",
+                "http://localhost:55530",
+                "https://127.0.0.1:55530",
+                "http://127.0.0.1:55530")
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -47,11 +52,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseRouting();
+app.UseCors("AllowAllOrigins");
 app.UseAuthorization();
 
 app.MapControllers();
-
-app.UseCors("AllowAllOrigins");
+app.MapFallbackToFile("/index.html").RequireCors("AllowAllOrigins");
 
 app.MapFallbackToFile("/index.html");
 

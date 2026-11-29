@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { LocalStorageService } from '../local-storage.service';
 import { IndexedDbServiceService } from '../indexedDBService/indexed-db-service.service';
 import { AppPaths, Constant } from '../../constant/constant';
+import { AppSettingsDto } from '../../dto/internal-dto/app-settings-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -23,6 +24,11 @@ export class AuthService {
   }
 
   logout(): void {
+    fetch(AppSettingsDto.baseUrl + 'User/Logout', {
+      method: 'POST',
+      credentials: 'include'
+    }).catch(() => undefined);
+
     this.setLoginState(false);
     this.localStorageService.clear();
 

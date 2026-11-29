@@ -25,9 +25,14 @@ namespace BankingTool.Api.ApplicationSetUp
             {
                 opt.AddPolicy("AllowAllOrigins", builder =>
                 {
-                    builder.AllowAnyOrigin()
+                    builder.WithOrigins(
+                            "https://localhost:55530",
+                            "http://localhost:55530",
+                            "https://127.0.0.1:55530",
+                            "http://127.0.0.1:55530")
                         .AllowAnyHeader()
-                        .AllowAnyMethod();
+                        .AllowAnyMethod()
+                        .AllowCredentials();
                 });
             });
 
@@ -109,9 +114,23 @@ namespace BankingTool.Api.ApplicationSetUp
 
                 options.Events = new JwtBearerEvents
                 {
+                    OnMessageReceived = context =>
+                    {
+                        if (context.Request.Cookies.TryGetValue("accessToken", out var accessToken))
+                        {
+                            context.Token = accessToken;
+
+                            if (IsExpiredToken(accessToken))
+                            {
+                                context.HttpContext.Items["JwtTokenExpired"] = true;
+                            }
+                        }
+
+                        return Task.CompletedTask;
+                    },
                     OnAuthenticationFailed = context =>
                     {
-                        if (context.Exception is SecurityTokenExpiredException)
+                        if (IsExpiredException(context.Exception))
                         {
                             context.HttpContext.Items["JwtTokenExpired"] = true;
                         }
@@ -122,12 +141,26 @@ namespace BankingTool.Api.ApplicationSetUp
                     {
                         context.HandleResponse();
 
-                        var isExpired = context.HttpContext.Items.TryGetValue("JwtTokenExpired", out var expired)
-                            && expired is true;
+                        var isExpired = (context.HttpContext.Items.TryGetValue("JwtTokenExpired", out var expired)
+                            && expired is true)
+                            || IsExpiredException(context.AuthenticateFailure);
 
-                        context.Response.StatusCode = isExpired
+                        if (!isExpired && context.HttpContext.Request.Cookies.TryGetValue("accessToken", out var accessToken))
+                        {
+                            isExpired = IsExpiredToken(accessToken);
+                        }
+
+                        if (isExpired)
+                        {
+                            context.HttpContext.Items["JwtTokenExpired"] = true;
+                        }
+
+                        var statusCode = isExpired
                             ? 498
                             : StatusCodes.Status401Unauthorized;
+
+
+                        context.Response.StatusCode = statusCode;
                         context.Response.ContentType = "application/json";
 
                         await context.Response.WriteAsJsonAsync(new
@@ -140,6 +173,34 @@ namespace BankingTool.Api.ApplicationSetUp
                 };
             });
             return services;
+        }
+
+        private static bool IsExpiredException(Exception? exception)
+        {
+            while (exception is not null)
+            {
+                if (exception is SecurityTokenExpiredException)
+                {
+                    return true;
+                }
+
+                exception = exception.InnerException;
+            }
+
+            return false;
+        }
+
+        private static bool IsExpiredToken(string accessToken)
+        {
+            try
+            {
+                var token = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler().ReadJwtToken(accessToken);
+                return token.Payload.Exp.HasValue && token.ValidTo < DateTime.UtcNow;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

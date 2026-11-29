@@ -22,8 +22,8 @@ export class InitializerService {
         let appBaseUrl = this.stripTrailingSlash(this.getDocumentOrigin() + this.getBaseHref());
         console.log('appBaseUrl: ' + appBaseUrl);
         this._appConfig.getAppConfiguration().subscribe((response: any) => {
-          _.merge(AppSettingsDto, response);
-          resolve(true);
+            _.merge(AppSettingsDto, response);
+            resolve(true);
         });
       });
     };
