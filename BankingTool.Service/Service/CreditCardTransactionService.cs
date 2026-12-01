@@ -153,7 +153,7 @@ namespace BankingTool.Service.Service
                     response.Status = true;
                     response.Message = "Transaction recorded successfully";
                     response.Response = true;
-                    response.StatuCode = 201;
+                    response.StatuCode = 200;
                 }
                 else
                 {

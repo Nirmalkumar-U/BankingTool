@@ -460,7 +460,6 @@ namespace BankingTool.Api.Validators
             RuleBuilder<BulkTransactionRequestObject>.For(x => x.Request)
                 .WithCollectionRules(r => {
                     r.CollectionMinCount = 1;
-                    r.CollectionMaxCount = 10;
                     r.NoNullItems = true;
                 }),
 

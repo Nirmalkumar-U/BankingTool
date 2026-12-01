@@ -122,7 +122,7 @@ namespace BankingTool.Api.Controllers
         }
 
         [HttpPost]
-        [ProducesResponseType(typeof(ResponseDto<bool>), 201)]
+        [ProducesResponseType(typeof(ResponseDto<bool>), 200)]
         [ProducesResponseType(typeof(ResponseDto<bool>), 400)]
         public async Task<IActionResult> RecordTransaction([FromBody] RecordCreditCardTransactionRequestObject request)
         {
