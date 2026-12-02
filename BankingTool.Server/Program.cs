@@ -47,12 +47,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowAllOrigins");
 app.UseAuthorization();
 
 app.MapControllers();
-
-app.UseCors("AllowAllOrigins");
-
 app.MapFallbackToFile("/index.html");
 
 app.Run();

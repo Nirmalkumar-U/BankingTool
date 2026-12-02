@@ -1,0 +1,1175 @@
+﻿{
+    "Routes":  [
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetCreateAccountInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetCreateAccountInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/CreateAccount",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/CreateAccount",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetBankDetailsWithoutCustomerAndAccountType",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetBankDetailsWithoutCustomerAndAccountType",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/IsCustomerHasCreditCardInThatBank",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/IsCustomerHasCreditCardInThatBank",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/TransactionsListForCustomer",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/TransactionsListForCustomer",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/TransactionList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/TransactionList",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/BankDropDownList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/BankDropDownList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetAccountTypeDropDownListByCustomerIdAndBankId",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetAccountTypeDropDownListByCustomerIdAndBankId",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetTransferAmountInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetTransferAmountInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetCustomerAccountsForCreditCard",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetCustomerAccountsForCreditCard",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetAccountBalance",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetAccountBalance",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/TransferAmount",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/TransferAmount",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetSelfTransferInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetSelfTransferInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetToAccountListExcludedByAccountId",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetToAccountListExcludedByAccountId",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/DepositAmount",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/DepositAmount",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/CashWithdraw",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/CashWithdraw",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BankAccount/GetDashBoardInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BankAccount/GetDashBoardInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/CreateBudgetAccount",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/CreateBudgetAccount",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/GetBudgetList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/GetBudgetList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/GetBudgetTransactionList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/GetBudgetTransactionList",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/GetBudgetNotificationList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/GetBudgetNotificationList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/AcceptBudgetTransaction",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/AcceptBudgetTransaction",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/RejectBudgetTransaction",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/RejectBudgetTransaction",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/ChangeBudgetAccountStatus",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/ChangeBudgetAccountStatus",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/GetBudgetDropdownList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/GetBudgetDropdownList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/GetToBudgetDropdownListAndBalanceOfBudgetAccount",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/GetToBudgetDropdownListAndBalanceOfBudgetAccount",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Budget/SaveBudgetTransaction",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Budget/SaveBudgetTransaction",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BudgetPlanner/CreateBudgetPlanner",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BudgetPlanner/CreateBudgetPlanner",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BudgetPlanner/UpdateBudgetPlanner",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BudgetPlanner/UpdateBudgetPlanner",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BudgetPlanner/DeleteBudgetPlanner",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BudgetPlanner/DeleteBudgetPlanner",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BudgetPlanner/GetBudgetPlannerList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BudgetPlanner/GetBudgetPlannerList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BudgetPlanner/GetBudgetPlannerDetail",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BudgetPlanner/GetBudgetPlannerDetail",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BulkTransaction/BulkTransaction",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BulkTransaction/BulkTransaction",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/BulkTransaction/GetBulkTransactionInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/BulkTransaction/GetBulkTransactionInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Calender/GetCalendarEventList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Calender/GetCalendarEventList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Calender/AddEvent",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Calender/AddEvent",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/GetCreditCardDashboardInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/GetCreditCardDashboardInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/GetCustomerCreditCards",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/GetCustomerCreditCards",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/ApplyCreditCard",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/ApplyCreditCard",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/GetCardDetails",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/GetCardDetails",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/UpdateCardLimit",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/UpdateCardLimit",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/CloseCreditCard",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/CloseCreditCard",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/BlockCreditCard",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/BlockCreditCard",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/UnblockCreditCard",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/UnblockCreditCard",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/RecordTransaction",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/RecordTransaction",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/ProcessPayment",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/ProcessPayment",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/GetTransactionHistory",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/GetTransactionHistory",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/GetStatementHistory",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/GetStatementHistory",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/CreditCard/GetStatementWithDetails",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/CreditCard/GetStatementWithDetails",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/GetAllMutualFunds",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/GetAllMutualFunds",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/GetUserInvestmentProfile",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/GetUserInvestmentProfile",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/GetAllMutualFundsInDB",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/GetAllMutualFundsInDB",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/GetAllUserInvestment",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/GetAllUserInvestment",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/SaveSchemes",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/SaveSchemes",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/InsertUserInvestment",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/InsertUserInvestment",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/MutualFunds/InsertDailyMutualFundValue",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/MutualFunds/InsertDailyMutualFundValue",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Note/GetAllNotes",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Note/GetAllNotes",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Note/SaveNote",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Note/SaveNote",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Note/DeleteNote",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Note/DeleteNote",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/GetEncriptedString",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/GetEncriptedString",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/GetDecriptedString",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/GetDecriptedString",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/Login",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/Login",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/CreateToken",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/CreateToken",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/GetUserInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/GetUserInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/GetCityDropDownListByStateId",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/GetCityDropDownListByStateId",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/SaveUser",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/SaveUser",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/GetUserList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/GetUserList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/User/Test",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/User/Test",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/CreateWallet",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/CreateWallet",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/GetWalletList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/GetWalletList",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/GetWalletTransactionList",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/GetWalletTransactionList",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/ChangeWalletStatus",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/ChangeWalletStatus",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/DepositWalletAmount",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/DepositWalletAmount",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/GetWalletDepositInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/GetWalletDepositInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/GetWalletTransferInitialLoad",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/GetWalletTransferInitialLoad",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/WalletTransfer",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/WalletTransfer",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   },
+                   {
+                       "DownstreamPathTemplate":  "/api/Wallet/GetWalletBalance",
+                       "DownstreamScheme":  "https",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "localhost",
+                                                          "Port":  7263
+                                                      }
+                                                  ],
+                       "UpstreamPathTemplate":  "/api/Wallet/GetWalletBalance",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "SwaggerKey":  "BankingToolApi"
+                   }
+               ],
+    "GlobalConfiguration":  {
+                                "BaseUrl":  "https://localhost:7213",
+                                "RequestIdKey":  "X-Request-ID"
+                            },
+    "SwaggerEndPoints":  [
+                             {
+                                 "Key":  "BankingToolApi",
+                                 "Config":  [
+                                                {
+                                                    "Name":  "BankingTool API",
+                                                    "Version":  "v1",
+                                                    "Url":  "https://localhost:7263/swagger/v1/swagger.json"
+                                                }
+                                            ]
+                             }
+                         ]
+}
