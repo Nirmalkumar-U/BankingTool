@@ -1,20 +1,70 @@
+using BankingTool.Cosmos.Service;
+using Microsoft.Azure.Cosmos;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
+builder.Services.AddSingleton(s =>
+{
+    var configuration = s.GetRequiredService<IConfiguration>();
+    var endpoint = configuration["CosmosDb:Endpoint"]
+        ?? throw new InvalidOperationException("CosmosDb:Endpoint is not configured.");
+    var key = configuration["CosmosDb:Key"]
+        ?? throw new InvalidOperationException("CosmosDb:Key is not configured.");
+
+    var options = new CosmosClientOptions
+    {
+        SerializerOptions = new CosmosSerializationOptions
+        {
+            PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase
+        }
+    };
+
+    return new CosmosClient(endpoint, key, options);
+});
+
+builder.Services.AddSingleton<UserLogService>();
+builder.Services.AddSingleton<CreditCardLogService>();
+
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("cosmos-v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    {
+        Title = "BankingTool Cosmos API",
+        Version = "v1",
+        Description = "Azure Cosmos DB endpoints for user login logs and credit-card payment logs."
+    });
+
+    options.TagActionsBy(apiDescription =>
+    {
+        var route = apiDescription.RelativePath ?? string.Empty;
+
+        return route.StartsWith("api/user-logs", StringComparison.OrdinalIgnoreCase)
+            ? ["User Logs"]
+            : ["Credit Card Logs"];
+    });
+
+    options.DocInclusionPredicate((documentName, apiDescription) =>
+        documentName == "cosmos-v1" && apiDescription.GroupName == "cosmos-v1");
+
+    options.DescribeAllParametersInCamelCase();
+});
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+app.UseSwagger();
+app.UseSwaggerUI(options =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    options.SwaggerEndpoint("/swagger/cosmos-v1/swagger.json", "BankingTool Cosmos API v1");
+    options.RoutePrefix = "swagger";
+    options.DocumentTitle = "BankingTool Cosmos API";
+    options.DisplayRequestDuration();
+});
 
 app.UseHttpsRedirection();
 
