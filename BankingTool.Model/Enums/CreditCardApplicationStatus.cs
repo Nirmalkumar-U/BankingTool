@@ -1,6 +1,6 @@
 using System.Runtime.Serialization;
 
-namespace BankingTool.Model
+namespace FinPilot.Library
 {
     public enum CreditCardApplicationStatus
     {

@@ -1,5 +1,5 @@
-using AssetManagement.AngularWeb.Controllers;
-using BankingTool.Service;
+using FinPilot.Server.Controllers;
+using FinPilot.Server.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 

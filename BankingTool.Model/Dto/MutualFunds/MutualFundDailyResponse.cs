@@ -1,6 +1,6 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
-namespace BankingTool.Model.Dto.MutualFunds
+namespace FinPilot.Library.Dto.MutualFunds
 {
     public class MutualFundDailyResponse
     {

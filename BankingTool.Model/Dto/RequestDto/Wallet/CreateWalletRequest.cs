@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.RequestDto.Wallet
+namespace FinPilot.Library.Dto.RequestDto.Wallet
 {
     public class CreateWalletRequestObject
     {

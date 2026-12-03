@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model
+namespace FinPilot.Library
 {
     public class RoleAccess
     {

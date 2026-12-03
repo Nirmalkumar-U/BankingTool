@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model
+namespace FinPilot.Library.Dto.Appsettings
 {
     public class ClaimDto
     {

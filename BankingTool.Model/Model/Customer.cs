@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Model;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Model
+namespace FinPilot.Library
 {
     public class Customer : BaseSchema
     {

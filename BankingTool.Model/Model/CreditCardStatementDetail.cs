@@ -1,4 +1,4 @@
-namespace BankingTool.Model
+namespace FinPilot.Library.Model
 {
     public class CreditCardStatementDetail : BaseSchema
     {

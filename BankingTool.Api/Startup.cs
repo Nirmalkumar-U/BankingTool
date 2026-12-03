@@ -1,15 +1,15 @@
 ﻿using Autofac;
-using BankingTool.Api.ApplicationSetUp;
-using BankingTool.Api.CustomeDI;
+using FinFlow.Api.ApplicationSetUp;
+using FinFlow.Api.CustomeDI;
 
-namespace BankingTool.Api
+namespace FinFlow.Api
 {
     public class Startup(IConfiguration configuration)
     {
         public IConfiguration Configuration { get; } = configuration;
         public void ConfigureDI(ContainerBuilder builder)
         {
-            builder.RegisterModule(new BankingToolModule());
+            builder.RegisterModule(new FinFlowModule());
         }
         public void ConfigureServices(IServiceCollection services)
         {
@@ -22,7 +22,7 @@ namespace BankingTool.Api
         {
             app.AddMiddleware(Configuration);
             app.AddDefaultMiddleware(env);
-            ApplicationAppContext.Configure(httpContextAccessor, Configuration);
+            ApplicationAppContext.ApplicationAppContext.Configure(httpContextAccessor, Configuration);
         }
     }
 }

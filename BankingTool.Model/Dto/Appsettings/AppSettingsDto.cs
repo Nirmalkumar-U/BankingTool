@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model
+namespace FinPilot.Library.Dto.Appsettings
 {
     public class AppSettingsDto
     {
@@ -9,5 +9,6 @@
         public string ExpiresIn { get; set; }
         public string IsEncryptionEnabled { get; set; }
         public string FieldsToEncrypt { get; set; }
+        public string EncryptionKey { get; set; }
     }
 }

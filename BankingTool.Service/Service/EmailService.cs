@@ -1,7 +1,7 @@
-﻿using MimeKit;
+using MimeKit;
 using SmtpClient = MailKit.Net.Smtp.SmtpClient;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class EmailService
     {

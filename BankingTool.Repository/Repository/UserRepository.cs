@@ -1,10 +1,15 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.Response;
+using FinFlow.Repository.DataContext;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.SPDto;
+using FinPilot.Library.Model;
 using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository
 {
-    public class UserRepository(DataContext dataContext) : EntityRepository<Users>(dataContext), IUserRepository
+    public class UserRepository(DataContext.DataContext dataContext) : EntityRepository<Users>(dataContext), IUserRepository
     {
         #region Get
         public async Task<(Users User, Role Role)> GetUserAndRoleByEmailId(string emailId)

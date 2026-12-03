@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BankingTool.Repository.EntityConfiguration
+namespace FinFlow.Repository.EntityConfiguration
 {
-    public class ActionConfiguration : IEntityTypeConfiguration<Model.Action>
+    public class ActionConfiguration : IEntityTypeConfiguration<FinPilot.Library.Action>
     {
-        public void Configure(EntityTypeBuilder<Model.Action> builder)
+        public void Configure(EntityTypeBuilder<FinPilot.Library.Action> builder)
         {
             // Table name
             builder.ToTable("Action");

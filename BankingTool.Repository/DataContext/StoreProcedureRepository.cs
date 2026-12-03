@@ -1,9 +1,9 @@
-﻿using System.Reflection;
-using BankingTool.Model;
+using FinPilot.Library.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore; // For EF Core functionalities
+using System.Reflection;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository.DataContext
 {
     public class StoreProcedureRepository(DataContext dataContext) : EntityRepository<Users>(dataContext), IStoreProcedureRepository
     {

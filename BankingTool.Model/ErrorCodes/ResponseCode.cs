@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.ErrorCodes
+namespace FinPilot.Library.ErrorCodes
 {
     public enum ResponseCode
     {

@@ -1,8 +1,8 @@
-﻿using BankingTool.Model.Dto.BaseDto;
-using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model.Enums;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library.Enums;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface ICommonService
     {

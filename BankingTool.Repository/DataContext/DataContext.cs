@@ -1,16 +1,16 @@
-﻿using System.Security.Claims;
-using System.Text.Json;
-using BankingTool.Model;
-using BankingTool.Model.Dto.Response;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Dto.SPDto;
-using BankingTool.Model.Model;
-using BankingTool.Repository.EntityConfiguration;
+using FinPilot.Library;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Dto.SPDto;
+using FinPilot.Library.Model;
+using FinFlow.Repository;
+using FinFlow.Repository.EntityConfiguration;
+using FinFlow.Repository.Constants;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using Action = BankingTool.Model.Action;
+using Action = FinPilot.Library.Action;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository.DataContext
 {
     public class DataContext : DbContext
     {

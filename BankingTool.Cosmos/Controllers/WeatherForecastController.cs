@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace BankingTool.Cosmos.Controllers
+namespace FinPilot.Api.Controllers
 {
     [ApiController]
     [Route("[controller]")]

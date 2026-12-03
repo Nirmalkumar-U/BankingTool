@@ -1,4 +1,4 @@
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     /// <summary>
     /// Service interface for credit card data encryption and decryption.

@@ -1,14 +1,14 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Json;
-using BankingTool.Model;
-using BankingTool.Repository;
+using FinFlow.Repository.Constants;
+using FinPilot.Library.Dto.Appsettings;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using System.Text.Json;
 
-namespace BankingTool.Api.Filter
+namespace FinFlow.Api.Filter
 {
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 
@@ -32,11 +32,11 @@ namespace BankingTool.Api.Filter
                 return;
             }
 
-            var securityKey = ApplicationAppContext.GetConfigValue("SecurityKey");
+            var securityKey = ApplicationAppContext.ApplicationAppContext.GetConfigValue("SecurityKey");
             var mySecurityKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(securityKey));
-            var issuer = ApplicationAppContext.GetConfigValue("Issuer");
-            var audience = ApplicationAppContext.GetConfigValue("Audience");
-            
+            var issuer = ApplicationAppContext.ApplicationAppContext.GetConfigValue("Issuer");
+            var audience = ApplicationAppContext.ApplicationAppContext.GetConfigValue("Audience");
+
             var validateParameters = new TokenValidationParameters
             {
                 ValidateIssuer = true,

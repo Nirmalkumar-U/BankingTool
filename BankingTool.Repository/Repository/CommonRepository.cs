@@ -1,9 +1,12 @@
-﻿using BankingTool.Model;
+using FinFlow.Repository.DataContext;
 using Microsoft.EntityFrameworkCore;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository
 {
-    public class CommonRepository(DataContext dataContext) : EntityRepository<Users>(dataContext), ICommonRepository
+    public class CommonRepository(DataContext.DataContext dataContext) : EntityRepository<Users>(dataContext), ICommonRepository
     {
         public async Task<List<DropDownDto>> GetAllStateDropDownList()
         {

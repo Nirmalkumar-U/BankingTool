@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-namespace AssetManagement.AngularWeb.Controllers
+namespace FinPilot.Server.Controllers
 {
     public class AppSettings
     {

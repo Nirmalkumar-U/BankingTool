@@ -1,11 +1,15 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 
-namespace BankingTool.Service.Service
+namespace FinPilot.Library.Service
 {
+    public interface IEncriptDecriptService
+    {
+        public string EncryptData(string data, string passphrase);
+        public string DecryptData(string data, string passphrase);
+    }
     public class EncriptDecriptService : IEncriptDecriptService
     {
-        private string passphrase = "MySecretKeyDEV@D15B169D-40FC-4FCA-B95B-C8ECF23A3ED7";
         private readonly int KeyLengthBits;
         private readonly int SaltLength;
         private readonly RNGCryptoServiceProvider rng = new();
@@ -18,12 +22,12 @@ namespace BankingTool.Service.Service
             rng = new RNGCryptoServiceProvider();
         }
 
-        public string EncryptData(string data)
+        public string EncryptData(string data, string passphrase)
         {
             return EncryptString(data, passphrase);
         }
 
-        public string DecryptData(string data)
+        public string DecryptData(string data, string passphrase)
         {
             return DecryptString(data, passphrase);
         }

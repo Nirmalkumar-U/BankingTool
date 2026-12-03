@@ -1,6 +1,4 @@
-﻿using BankingTool.Model.Model;
-
-namespace BankingTool.Model
+namespace FinPilot.Library.Model
 {
     public class Transaction : BaseSchema
     {

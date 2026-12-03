@@ -1,7 +1,7 @@
-﻿using System.Linq.Expressions;
-using BankingTool.Model.Dto.BaseDto;
+using System.Linq.Expressions;
+using FinPilot.Library.Dto.BaseDto;
 
-namespace BankingTool.Api.Validators
+namespace FinFlow.Api.ValidationRuleBuilder
 {
     public static class PropertyPathHelper
     {

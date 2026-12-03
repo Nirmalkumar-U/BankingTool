@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Service
+namespace FinPilot.Server.Service
 {
     public interface IEncriptDecriptService
     {

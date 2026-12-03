@@ -1,10 +1,10 @@
-﻿using System.Text.Json.Nodes;
-using AssetManagement.AngularWeb.Controllers;
-using BankingTool.Service;
+using System.Text.Json.Nodes;
+using FinPilot.Server.Controllers;
+using FinPilot.Server.Service;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
-namespace BankingTool.Server.Controllers
+namespace FinPilot.Server.Controllers
 {
     [ApiController]
     [Route("[controller]")]

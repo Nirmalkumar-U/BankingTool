@@ -1,8 +1,10 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.RequestDto.User;
-using BankingTool.Model.Dto.Response;
+using FinPilot.Library;
+using FinPilot.Library.Dto.RequestDto.User;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Dto.SPDto;
 
-namespace BankingTool.Service
+namespace FinFlow.Service
 {
     public interface IUserService
     {

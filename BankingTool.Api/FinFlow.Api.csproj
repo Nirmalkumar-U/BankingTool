@@ -2,6 +2,8 @@
 
 	<PropertyGroup>
 		<TargetFramework>net8.0</TargetFramework>
+		<RootNamespace>FinFlow.Api</RootNamespace>
+		<AssemblyName>FinFlow.Api</AssemblyName>
 		<Nullable>disable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
@@ -22,9 +24,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\BankingTool.Model\BankingTool.Model.csproj" />
-		<ProjectReference Include="..\BankingTool.Repository\BankingTool.Repository.csproj" />
-		<ProjectReference Include="..\BankingTool.Service\BankingTool.Service.csproj" />
+		<ProjectReference Include="..\BankingTool.Model\FinPilot.Library.csproj" />
+		<ProjectReference Include="..\BankingTool.Repository\FinFlow.Repository.csproj" />
+		<ProjectReference Include="..\BankingTool.Service\FinFlow.Service.csproj" />
 	</ItemGroup>
 
 </Project>

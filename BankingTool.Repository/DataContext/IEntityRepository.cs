@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Repository
+﻿namespace FinFlow.Repository.DataContext
 {
     public interface IEntityRepository<T1>
     {

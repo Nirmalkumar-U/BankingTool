@@ -1,7 +1,7 @@
-﻿using BankingTool.Model.Enums;
-using BankingTool.Model.Model;
+using FinPilot.Library.Enums;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Model.Dto.InternalDto
+namespace FinPilot.Library.Dto.InternalDto
 {
     public class BulkTransactionDto
     {

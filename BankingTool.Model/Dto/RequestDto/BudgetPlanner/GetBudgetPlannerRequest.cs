@@ -1,4 +1,4 @@
-namespace BankingTool.Model.Dto.RequestDto.BudgetPlanner
+namespace FinPilot.Library.Dto.RequestDto.BudgetPlanner
 {
     public class GetBudgetPlannerListRequest
     {

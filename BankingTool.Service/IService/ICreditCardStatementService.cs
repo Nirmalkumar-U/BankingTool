@@ -1,7 +1,7 @@
-using BankingTool.Model;
-using BankingTool.Model.Dto.ResponseDto.CreditCard;
+using FinPilot.Library;
+using FinPilot.Library.Dto.ResponseDto.CreditCard;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface ICreditCardStatementService
     {

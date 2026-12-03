@@ -2,7 +2,7 @@ using System.Reflection;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 
-namespace BankingTool.Api;
+namespace FinFlow.Api;
 public static class Program
 {
     public static void Main(string[] args)

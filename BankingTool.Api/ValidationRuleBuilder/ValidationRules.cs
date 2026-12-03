@@ -1,14 +1,14 @@
-﻿using BankingTool.Model.Dto.BaseDto;
-using BankingTool.Model.Dto.RequestDto.BankAccount;
-using BankingTool.Model.Dto.RequestDto.Budget;
-using BankingTool.Model.Dto.RequestDto.BulkTransaction;
-using BankingTool.Model.Dto.RequestDto.Calender;
-using BankingTool.Model.Dto.RequestDto.CreditCard;
-using BankingTool.Model.Dto.RequestDto.Note;
-using BankingTool.Model.Dto.RequestDto.User;
-using BankingTool.Model.Dto.RequestDto.Wallet;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.RequestDto.BankAccount;
+using FinPilot.Library.Dto.RequestDto.Budget;
+using FinPilot.Library.Dto.RequestDto.BulkTransaction;
+using FinPilot.Library.Dto.RequestDto.Calender;
+using FinPilot.Library.Dto.RequestDto.CreditCard;
+using FinPilot.Library.Dto.RequestDto.Note;
+using FinPilot.Library.Dto.RequestDto.User;
+using FinPilot.Library.Dto.RequestDto.Wallet;
 
-namespace BankingTool.Api.Validators
+namespace FinFlow.Api.ValidationRuleBuilder
 {
     public class ValidationRules
     {

@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.SPDto
+namespace FinPilot.Library.Dto.SPDto
 {
     public class GetReceiverAccount
     {

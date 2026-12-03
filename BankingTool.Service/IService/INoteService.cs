@@ -1,8 +1,8 @@
-﻿using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model;
-using BankingTool.Model.Dto.RequestDto.Note;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library;
+using FinPilot.Library.Dto.RequestDto.Note;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface INoteService
     {

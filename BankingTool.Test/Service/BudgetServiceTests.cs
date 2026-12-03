@@ -1,8 +1,8 @@
-﻿using BankingTool.Repository.IRepository;
-using BankingTool.Service.Service;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.Service;
 using Moq;
 
-namespace BankingTool.Test.Service
+namespace FinFlow.Test.Service
 {
     [TestFixture]
     public class BudgetServiceTests

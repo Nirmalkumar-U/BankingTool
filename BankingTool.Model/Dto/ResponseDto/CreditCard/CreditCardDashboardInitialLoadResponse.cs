@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.ResponseDto.CreditCard
+namespace FinPilot.Library.Dto.ResponseDto.CreditCard
 {
     public class CreditCardDashboardInitialLoadResponse
     {

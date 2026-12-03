@@ -1,4 +1,4 @@
-namespace BankingTool.Cosmos
+namespace FinPilot.Api
 {
     public class WeatherForecast
     {

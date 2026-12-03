@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Repository
+﻿namespace FinFlow.Repository.Constants
 {
     public class Constants
     {

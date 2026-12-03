@@ -1,57 +1,31 @@
-﻿using BankingTool.Cosmos.Models;
+using FinPilot.Api.Models;
 using Microsoft.Azure.Cosmos;
 
-namespace BankingTool.Cosmos.Service
+namespace FinPilot.Api.Service
 {
-    public class UserLogService(CosmosClient cosmosClient, IConfiguration configuration)
+    public class UserLogService
     {
-        private readonly CosmosClient _cosmosClient = cosmosClient;
-        private readonly string _databaseName = configuration["CosmosDb:DatabaseName"]
-                ?? throw new InvalidOperationException("CosmosDb:DatabaseName is not configured.");
-        private readonly string _containerName = configuration["CosmosDb:UserLogContainerName"]
-                ?? throw new InvalidOperationException("CosmosDb:UserLogContainerName is not configured.");
-        private readonly SemaphoreSlim _containerLock = new(1, 1);
-        private Container? _container;
+        private readonly Container _container;
 
-        public Container Container => _container ?? throw new InvalidOperationException("The Cosmos container has not been initialized.");
-
-        private async Task<Container> GetContainerAsync()
+        public UserLogService(CosmosClient cosmosClient, IConfiguration configuration)
         {
-            if (_container is not null)
-            {
-                return _container;
-            }
+            var databaseName = configuration["FinPilotCosmosDb:DatabaseName"]
+                ?? throw new InvalidOperationException("FinPilotCosmosDb:DatabaseName is not configured.");
+            var containerName = configuration["FinPilotCosmosDb:UserLogContainerName"]
+                ?? throw new InvalidOperationException("FinPilotCosmosDb:UserLogContainerName is not configured.");
 
-            await _containerLock.WaitAsync();
-
-            try
-            {
-                if (_container is null)
-                {
-                    var database = await _cosmosClient
-                        .CreateDatabaseIfNotExistsAsync(_databaseName);
-
-                    var container = await database.Database
-                        .CreateContainerIfNotExistsAsync(
-                            id: _containerName,
-                            partitionKeyPath: "/userId");
-
-                    _container = container.Container;
-                }
-
-                return _container;
-            }
-            finally
-            {
-                _containerLock.Release();
-            }
+            _container = cosmosClient
+                .GetDatabase(databaseName)
+                .GetContainer(containerName);
         }
+
+        public Container Container => _container;
+
 
         public async Task<UserLog> LogUserLoginAsync(int userId, string userName)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(userName);
 
-            var container = await GetContainerAsync();
             var userLog = new UserLog
             {
                 UserId = userId,
@@ -60,7 +34,7 @@ namespace BankingTool.Cosmos.Service
                 IsLoggedOut = false
             };
 
-            await container.CreateItemAsync(
+            await _container.CreateItemAsync(
                 userLog,
                 new PartitionKey(userLog.UserId));
 
@@ -71,11 +45,9 @@ namespace BankingTool.Cosmos.Service
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(logId);
 
-            var container = await GetContainerAsync();
-
             try
             {
-                var response = await container.ReadItemAsync<UserLog>(
+                var response = await _container.ReadItemAsync<UserLog>(
                     logId,
                     new PartitionKey(userId));
 
@@ -83,7 +55,7 @@ namespace BankingTool.Cosmos.Service
                 userLog.LogOutDateTime = DateTime.UtcNow;
                 userLog.IsLoggedOut = true;
 
-                var replaceResponse = await container.ReplaceItemAsync(
+                var replaceResponse = await _container.ReplaceItemAsync(
                     userLog,
                     userLog.Id,
                     new PartitionKey(userId));
@@ -99,12 +71,11 @@ namespace BankingTool.Cosmos.Service
 
         public async Task<List<UserLog>> GetUserLogsAsync(int userId)
         {
-            var container = await GetContainerAsync();
             var query = new QueryDefinition(
                 "SELECT * FROM c WHERE c.userId = @userId")
                 .WithParameter("@userId", userId);
 
-            var iterator = container.GetItemQueryIterator<UserLog>(
+            var iterator = _container.GetItemQueryIterator<UserLog>(
                 query,
                 requestOptions: new QueryRequestOptions
                 {

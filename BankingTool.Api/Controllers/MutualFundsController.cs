@@ -1,12 +1,12 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.MutualFunds;
-using BankingTool.Model.Model;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.MutualFunds;
+using FinPilot.Library.Model;
+using FinFlow.Service.IService;
 using LazyCache;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BankingTool.Api.Controllers
+namespace FinFlow.Api.Controllers
 {
     [ApiController]
     [Authorize]

@@ -1,14 +1,16 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Enums;
-using BankingTool.Model.Model;
-using BankingTool.Repository.IRepository;
+using FinFlow.Repository.DataContext;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Enums;
+using FinPilot.Library.Model;
 using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository.Repository
+namespace FinFlow.Repository.Repository
 {
-    public class WalletRepository(DataContext dataContext) : EntityRepository<WalletAccount>(dataContext), IWalletRepository
+    public class WalletRepository(DataContext.DataContext dataContext) : EntityRepository<WalletAccount>(dataContext), IWalletRepository
     {
         public async Task<WalletAccount> GetLastWalletAccount()
         {

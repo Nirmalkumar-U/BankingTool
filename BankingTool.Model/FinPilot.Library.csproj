@@ -2,8 +2,14 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>FinPilot.Library</RootNamespace>
+    <AssemblyName>FinPilot.Library</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="CosmosModel\" />
+  </ItemGroup>
 
 </Project>

@@ -1,9 +1,9 @@
-﻿using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
-using BankingTool.Service.Service;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.Service;
+using FinFlow.Service.IService;
 using Moq;
 
-namespace BankingTool.Test.Service
+namespace FinFlow.Test.Service
 {
     [TestFixture]
     public class BankAccountServiceTests

@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Configuration;
 using System.Security.Cryptography;
 using System.Text;
-using BankingTool.Service.IService;
+using FinFlow.Service.IService;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     /// <summary>
     /// Service for encrypting and decrypting sensitive credit card data (PAN, CVV, expiry date).

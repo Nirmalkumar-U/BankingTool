@@ -1,49 +1,24 @@
-using BankingTool.Cosmos.Models;
+using FinPilot.Api.Models;
 using Microsoft.Azure.Cosmos;
 
-namespace BankingTool.Cosmos.Service
+namespace FinPilot.Api.Service
 {
-    public class CreditCardLogService(CosmosClient cosmosClient, IConfiguration configuration)
+    public class CreditCardLogService
     {
-        private readonly CosmosClient _cosmosClient = cosmosClient;
-        private readonly string _databaseName = configuration["CosmosDb:DatabaseName"]
-            ?? throw new InvalidOperationException("CosmosDb:DatabaseName is not configured.");
-        private readonly string _containerName = configuration["CosmosDb:CreditCardLogContainerName"]
-            ?? throw new InvalidOperationException("CosmosDb:CreditCardLogContainerName is not configured.");
-        private readonly SemaphoreSlim _containerLock = new(1, 1);
-        private Container? _container;
+        private readonly Container _container;
 
-        private async Task<Container> GetContainerAsync()
+        public CreditCardLogService(CosmosClient cosmosClient, IConfiguration configuration)
         {
-            if (_container is not null)
-            {
-                return _container;
-            }
+            var databaseName = configuration["FinPilotCosmosDb:DatabaseName"]
+                ?? throw new InvalidOperationException("FinPilotCosmosDb:DatabaseName is not configured.");
+            var containerName = configuration["FinPilotCosmosDb:CreditCardLogContainerName"]
+                ?? throw new InvalidOperationException("FinPilotCosmosDb:CreditCardLogContainerName is not configured.");
 
-            await _containerLock.WaitAsync();
-
-            try
-            {
-                if (_container is null)
-                {
-                    var database = await _cosmosClient
-                        .CreateDatabaseIfNotExistsAsync(_databaseName);
-
-                    var response = await database.Database
-                        .CreateContainerIfNotExistsAsync(
-                            id: _containerName,
-                            partitionKeyPath: "/cardNumber");
-
-                    _container = response.Container;
-                }
-
-                return _container;
-            }
-            finally
-            {
-                _containerLock.Release();
-            }
+            _container = cosmosClient
+                .GetDatabase(databaseName)
+                .GetContainer(containerName);
         }
+
 
         public async Task<CreditCardLog> CreateAsync(CreditCardLog log)
         {
@@ -58,8 +33,7 @@ namespace BankingTool.Cosmos.Service
                 : log.PaymentDate;
             log.IsDeleted = false;
 
-            var container = await GetContainerAsync();
-            var response = await container.CreateItemAsync(
+            var response = await _container.CreateItemAsync(
                 log,
                 new PartitionKey(log.CardNumber));
 
@@ -70,12 +44,11 @@ namespace BankingTool.Cosmos.Service
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(cardNumber);
 
-            var container = await GetContainerAsync();
             var query = new QueryDefinition(
                 "SELECT * FROM c WHERE c.cardNumber = @cardNumber AND c.isDeleted = false")
                 .WithParameter("@cardNumber", cardNumber.Trim());
 
-            var iterator = container.GetItemQueryIterator<CreditCardLog>(
+            var iterator = _container.GetItemQueryIterator<CreditCardLog>(
                 query,
                 requestOptions: new QueryRequestOptions
                 {
@@ -98,18 +71,16 @@ namespace BankingTool.Cosmos.Service
             ArgumentException.ThrowIfNullOrWhiteSpace(logId);
             ArgumentException.ThrowIfNullOrWhiteSpace(cardNumber);
 
-            var container = await GetContainerAsync();
-
             try
             {
-                var response = await container.ReadItemAsync<CreditCardLog>(
+                var response = await _container.ReadItemAsync<CreditCardLog>(
                     logId,
                     new PartitionKey(cardNumber));
 
                 var log = response.Resource;
                 log.IsDeleted = true;
 
-                var replaceResponse = await container.ReplaceItemAsync(
+                var replaceResponse = await _container.ReplaceItemAsync(
                     log,
                     log.Id,
                     new PartitionKey(cardNumber));

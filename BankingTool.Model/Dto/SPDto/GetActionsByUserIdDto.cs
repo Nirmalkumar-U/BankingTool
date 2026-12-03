@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model
+namespace FinPilot.Library.Dto.SPDto
 {
     public class GetActionsByUserIdDto
     {

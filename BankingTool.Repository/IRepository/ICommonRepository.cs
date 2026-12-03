@@ -1,6 +1,6 @@
-﻿using BankingTool.Model;
+using FinPilot.Library.Dto.BaseDto;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository.IRepository
 {
     public interface ICommonRepository
     {

@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Model;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Model.Dto.InternalDto
+namespace FinPilot.Library.Dto.InternalDto
 {
     public class AccountTransactionsDto
     {

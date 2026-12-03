@@ -1,8 +1,8 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.MutualFunds;
-using BankingTool.Model.Model;
+using FinPilot.Library;
+using FinPilot.Library.Dto.MutualFunds;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface IMutualFundsService
     {

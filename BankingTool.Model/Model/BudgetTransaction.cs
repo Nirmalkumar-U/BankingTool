@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Model
+namespace FinPilot.Library.Model
 {
     public class BudgetTransaction : BaseSchema
     {

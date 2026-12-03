@@ -1,12 +1,13 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model.Dto.Response;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Dto.SPDto;
-using BankingTool.Model.Enums;
-using BankingTool.Model.Model;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Dto.SPDto;
+using FinPilot.Library.Enums;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository.IRepository
+namespace FinFlow.Repository.IRepository
 {
     public interface IBankAccountRepository
     {

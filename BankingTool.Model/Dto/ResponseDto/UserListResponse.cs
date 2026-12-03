@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.Response
+namespace FinPilot.Library.Dto.Response
 {
     public class UserListResponse
     {

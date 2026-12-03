@@ -1,6 +1,6 @@
 ﻿using System.Net;
 
-namespace BankingTool.Api.Middleware
+namespace FinFlow.Api.Middleware
 {
     public class GlobalExceptionMiddleware(RequestDelegate request)
     {

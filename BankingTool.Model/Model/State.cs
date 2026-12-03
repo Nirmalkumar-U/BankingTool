@@ -1,4 +1,6 @@
-﻿namespace BankingTool.Model
+using FinPilot.Library.Model;
+
+namespace FinPilot.Library
 {
     public class State : BaseSchema
     {

@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Dto.RequestDtos;
+using FinPilot.Library.Dto.RequestDtos;
 
-namespace BankingTool.Model.Dto.RequestDto.Budget
+namespace FinPilot.Library.Dto.RequestDto.Budget
 {
     public class GetWalletTransactionListRequestObject
     {

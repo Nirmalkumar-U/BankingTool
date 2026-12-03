@@ -1,17 +1,19 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 
-namespace BankingTool.Service
+namespace FinPilot.Server.Service
 {
     public class EncriptDecriptService : IEncriptDecriptService
     {
-        private string passphrase = "MySecretKeyDEV@D15B169D-40FC-4FCA-B95B-C8ECF23A3ED7";
+        private readonly string passphrase;
         private readonly int KeyLengthBits;
         private readonly int SaltLength;
         private readonly RNGCryptoServiceProvider rng = new();
 
-        public EncriptDecriptService()
+        public EncriptDecriptService(IConfiguration configuration)
         {
+            passphrase = configuration["AppSettings:EncryptionKey"]
+                ?? throw new InvalidOperationException("AppSettings:EncryptionKey is not configured.");
             KeyLengthBits = 256; //AES Key Length in bits
             SaltLength = 8; //Salt length in bytes
 

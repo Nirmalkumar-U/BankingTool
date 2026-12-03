@@ -1,7 +1,7 @@
-﻿using BankingTool.Model.Dto.RequestDto.BudgetPlanner;
-using BankingTool.Model.Dto.ResponseDto;
+using FinPilot.Library.Dto.RequestDto.BudgetPlanner;
+using FinPilot.Library.Dto.ResponseDto;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface IBudgetPlannerService
     {

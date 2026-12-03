@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>FinFlow.Repository</RootNamespace>
+    <AssemblyName>FinFlow.Repository</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
   </PropertyGroup>
@@ -14,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BankingTool.Model\BankingTool.Model.csproj" />
+    <ProjectReference Include="..\BankingTool.Model\FinPilot.Library.csproj" />
   </ItemGroup>
 
 </Project>

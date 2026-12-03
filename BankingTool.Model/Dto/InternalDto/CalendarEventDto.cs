@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Enums;
+using FinPilot.Library.Enums;
 
-namespace BankingTool.Model.Dto.InternalDto
+namespace FinPilot.Library.Dto.InternalDto
 {
     public class CalendarEventDto
     {

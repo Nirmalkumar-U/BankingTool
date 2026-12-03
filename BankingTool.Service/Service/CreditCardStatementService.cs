@@ -1,9 +1,9 @@
-using BankingTool.Model;
-using BankingTool.Model.Dto.ResponseDto.CreditCard;
-using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.ResponseDto.CreditCard;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.IService;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class CreditCardStatementService(
         ICreditCardStatementRepository statementRepository) : ICreditCardStatementService

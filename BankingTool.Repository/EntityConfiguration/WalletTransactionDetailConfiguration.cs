@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
-using BankingTool.Model.Model;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository.EntityConfiguration
+namespace FinFlow.Repository.EntityConfiguration
 {
     public class WalletTransactionDetailConfiguration : IEntityTypeConfiguration<WalletTransactionDetail>
     {

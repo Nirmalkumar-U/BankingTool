@@ -1,6 +1,7 @@
-using BankingTool.Model;
+using FinPilot.Library;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository.IRepository
+namespace FinFlow.Repository.IRepository
 {
     public interface ICreditCardRepository
     {

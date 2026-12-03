@@ -1,7 +1,6 @@
-﻿using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Model;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository.IRepository
+namespace FinFlow.Repository.IRepository
 {
     public interface IBudgetPlannerRepository
     {

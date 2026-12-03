@@ -1,17 +1,23 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Json;
-using BankingTool.Model;
-using BankingTool.Model.Dto.RequestDto.User;
-using BankingTool.Model.Dto.Response;
-using BankingTool.Repository;
-using BankingTool.Service.IService;
-using BankingTool.Service.Service;
+using FinFlow.Repository.Constants;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.IService;
+using FinFlow.Service.Service;
+using FinPilot.Library;
+using FinPilot.Library.Dto.Appsettings;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.RequestDto.User;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Dto.SPDto;
+using FinPilot.Library.Model;
+using FinPilot.Library.Service;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
-namespace BankingTool.Service
+namespace FinFlow.Service
 {
     public class UserService(IUserRepository userRepository, IEncriptDecriptService encriptDecriptService,
         IRoleRepository roleRepository, ICommonRepository commonRepository,
@@ -23,6 +29,8 @@ namespace BankingTool.Service
         private readonly IRoleRepository _roleRepository = roleRepository;
         private readonly ICommonRepository _commonRepository = commonRepository;
         private readonly IConfiguration _configuration = configuration;
+        private readonly string _encryptionKey = configuration["AppSettings:EncryptionKey"]
+            ?? throw new InvalidOperationException("AppSettings:EncryptionKey is not configured.");
 
         public async Task<ResponseDto<LoggedInUserResponse>> Login(string email, string password)
         {
@@ -42,7 +50,7 @@ namespace BankingTool.Service
             }
             else
             {
-                var pass = _encriptDecriptService.DecryptData(user.Password);
+                var pass = _encriptDecriptService.DecryptData(user.Password, _encryptionKey);
                 if (pass == password)
                 {
                     response.Status = true;
@@ -156,7 +164,7 @@ namespace BankingTool.Service
                     FirstName = user.FirstName,
                     LastName = user.LastName,
                     EmailId = user.EmailId,
-                    Password = user.UserId != 0 ? _encriptDecriptService.DecryptData(user.Password) : null,
+                    Password = user.UserId != 0 ? _encriptDecriptService.DecryptData(user.Password, _encryptionKey) : null,
                     City = user.CityId,
                     State = user.StateId,
                     RoleId = role.RoleId
@@ -210,7 +218,7 @@ namespace BankingTool.Service
                 FirstName = user.Request.User.FirstName,
                 LastName = user.Request.User.LastName,
                 EmailId = user.Request.User.Email,
-                Password = _encriptDecriptService.EncryptData(user.Request.User.Password),
+                Password = _encriptDecriptService.EncryptData(user.Request.User.Password, _encryptionKey),
                 StateId = user.Request.State.Id,
                 CityId = user.Request.City.Id,
                 IsActive = true,
@@ -284,7 +292,7 @@ namespace BankingTool.Service
                 UserName = x.UserName,
                 UserMailId = x.UserMailId,
                 IsActive = x.IsActive,
-                Password = _encriptDecriptService.DecryptData(x.Password),
+                Password = _encriptDecriptService.DecryptData(x.Password, _encryptionKey),
                 PrimaryAccountNumber = x.PrimaryAccountNumber,
                 RoleName = x.RoleName,
                 State = x.State,

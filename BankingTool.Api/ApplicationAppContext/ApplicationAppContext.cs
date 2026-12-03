@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Api
+﻿namespace FinFlow.Api.ApplicationAppContext
 {
     public static class ApplicationAppContext
     {

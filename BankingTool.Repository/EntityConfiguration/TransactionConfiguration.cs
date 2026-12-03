@@ -1,11 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
+using FinPilot.Library.Model;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BankingTool.Repository.EntityConfiguration
+namespace FinFlow.Repository.EntityConfiguration
 {
-    public class TransactionConfiguration : IEntityTypeConfiguration<Model.Transaction>
+    public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
     {
-        public void Configure(EntityTypeBuilder<Model.Transaction> builder)
+        public void Configure(EntityTypeBuilder<Transaction> builder)
         {
             // Table name
             builder.ToTable("Transaction");

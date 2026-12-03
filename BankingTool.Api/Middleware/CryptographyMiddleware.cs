@@ -1,9 +1,9 @@
-﻿using System.Text.Json.Nodes;
-using BankingTool.Model;
-using BankingTool.Service;
+using FinPilot.Library.Service;
 using Microsoft.Extensions.Options;
+using System.Text.Json.Nodes;
+using FinPilot.Library.Dto.Appsettings;
 
-namespace BankingTool.Api.Middleware
+namespace FinFlow.Api.Middleware
 {
     public class CryptographyMiddleware(RequestDelegate next, IEncriptDecriptService encryptionService, IOptions<AppSettingsDto> appSetting)
     {
@@ -54,7 +54,7 @@ namespace BankingTool.Api.Middleware
                         property.Value?.GetValueKind() == System.Text.Json.JsonValueKind.String)
                     {
                         var value = property.Value.GetValue<string>();
-                        var encrypted = _encryptionService.EncryptData(value);
+                        var encrypted = _encryptionService.EncryptData(value, _appSetting.EncryptionKey);
                         jsonObject[property.Key] = JsonValue.Create(encrypted);
                     }
                     else

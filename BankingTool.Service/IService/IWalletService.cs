@@ -1,9 +1,9 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.RequestDto.Wallet;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Enums;
+using FinPilot.Library;
+using FinPilot.Library.Dto.RequestDto.Wallet;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Enums;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface IWalletService
     {

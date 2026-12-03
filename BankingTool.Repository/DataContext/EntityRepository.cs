@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository.DataContext
 {
     public class EntityRepository<T1>(DataContext context) : IEntityRepository<T1> where T1 : class, new()
     {

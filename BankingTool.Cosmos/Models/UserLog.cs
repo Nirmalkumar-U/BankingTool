@@ -1,6 +1,6 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 
-namespace BankingTool.Cosmos.Models
+namespace FinPilot.Api.Models
 {
     public class UserLog
     {

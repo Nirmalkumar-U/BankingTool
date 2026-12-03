@@ -1,9 +1,12 @@
-﻿using BankingTool.Model;
+using FinFlow.Repository.DataContext;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
 using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository
 {
-    public class RoleRepository(DataContext dataContext) : EntityRepository<Role>(dataContext), IRoleRepository
+    public class RoleRepository(DataContext.DataContext dataContext) : EntityRepository<Role>(dataContext), IRoleRepository
     {
         public async Task<List<DropDownDto>> GetRoleListDropDown()
         {

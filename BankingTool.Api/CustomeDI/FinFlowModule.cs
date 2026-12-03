@@ -2,9 +2,9 @@
 using System.Text.RegularExpressions;
 using Autofac;
 
-namespace BankingTool.Api.CustomeDI
+namespace FinFlow.Api.CustomeDI
 {
-    public class BankingToolModule : Autofac.Module
+    public class FinFlowModule : Autofac.Module
     {
         protected override void Load(ContainerBuilder builder)
         {
@@ -23,7 +23,7 @@ namespace BankingTool.Api.CustomeDI
     {
         public static List<Assembly> GetAssembly()
         {
-            string[] assemblyScanerPattern = new[] { @"BankingTool.Repository.*.dll", @"BankingTool.Service.*.dll" };
+            string[] assemblyScanerPattern = new[] { @"FinFlow.Repository.*.dll", @"FinFlow.Service.*.dll" };
 
             Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
 

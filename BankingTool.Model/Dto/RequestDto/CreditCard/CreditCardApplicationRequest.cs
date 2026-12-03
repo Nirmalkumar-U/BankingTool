@@ -1,6 +1,6 @@
-using BankingTool.Model.Dto.RequestDtos;
+using FinPilot.Library.Dto.RequestDtos;
 
-namespace BankingTool.Model.Dto.RequestDto.CreditCard
+namespace FinPilot.Library.Dto.RequestDto.CreditCard
 {
 
     public class CreditCardApplicationRequestObject

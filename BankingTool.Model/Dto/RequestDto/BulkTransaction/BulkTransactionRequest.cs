@@ -1,7 +1,7 @@
-﻿using BankingTool.Model.Dto.RequestDtos;
-using BankingTool.Model.Enums;
+using FinPilot.Library.Dto.RequestDtos;
+using FinPilot.Library.Enums;
 
-namespace BankingTool.Model.Dto.RequestDto.BulkTransaction
+namespace FinPilot.Library.Dto.RequestDto.BulkTransaction
 {
     public class BulkTransactionRequestObject
     {

@@ -1,7 +1,7 @@
-﻿using BankingTool.Model;
-using BankingTool.Repository;
-using BankingTool.Service.IService;
-using BankingTool.Service.Service;
+using FinPilot.Library.Service;
+using FinFlow.Service.IService;
+using FinFlow.Service.Service;
+using FinFlow.Repository.DataContext;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
@@ -10,8 +10,9 @@ using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using FinPilot.Library.Dto.Appsettings;
 
-namespace BankingTool.Api.ApplicationSetUp
+namespace FinFlow.Api.ApplicationSetUp
 {
     public static class ServiceSetup
     {
@@ -61,6 +62,8 @@ namespace BankingTool.Api.ApplicationSetUp
                 options.EnableForHttps = true;
                 options.Providers.Add<GzipCompressionProvider>();
             });
+
+            services.AddScoped<IEncriptDecriptService, EncriptDecriptService>();
             return services;
         }
 
@@ -68,8 +71,8 @@ namespace BankingTool.Api.ApplicationSetUp
         {
             string branch = ThisAssembly.Git.Branch;
             string connectionString = branch.Contains("dev", StringComparison.OrdinalIgnoreCase)
-                ? configuration.GetConnectionString("BankingToolConnection")
-                : configuration.GetConnectionString("BankingToolConnection_Local");
+                ? configuration.GetConnectionString("FinFlowConnection")
+                : configuration.GetConnectionString("FinFlowConnection_Local");
 
             services.AddDbContext<DataContext>(option =>
             {

@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Dto.InternalDto;
+using FinPilot.Library.Dto.InternalDto;
 
-namespace BankingTool.Model.Dto.RequestDto.Calender
+namespace FinPilot.Library.Dto.RequestDto.Calender
 {
     public class AddEventRequestObject
     {

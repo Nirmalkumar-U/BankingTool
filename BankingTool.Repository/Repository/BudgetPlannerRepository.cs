@@ -1,12 +1,11 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Model;
-using BankingTool.Repository.IRepository;
+using FinFlow.Repository.DataContext;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library.Model;
 using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository.Repository
+namespace FinFlow.Repository.Repository
 {
-    public class BudgetPlannerRepository(DataContext dataContext) : EntityRepository<BudgetPlanner>(dataContext), IBudgetPlannerRepository
+    public class BudgetPlannerRepository(DataContext.DataContext dataContext) : EntityRepository<BudgetPlanner>(dataContext), IBudgetPlannerRepository
     {
         public async Task<bool> CreateBudgetPlanner(BudgetPlanner budgetPlanner, List<BudgetItem> budgetItems)
         {

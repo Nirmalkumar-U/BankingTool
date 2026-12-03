@@ -1,13 +1,12 @@
-using BankingTool.Api.Filter;
-using BankingTool.Model;
-using BankingTool.Model.Dto.RequestDto.BudgetPlanner;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.RequestDto.BudgetPlanner;
+using FinPilot.Library.Dto.ResponseDto;
+using FinFlow.Service.IService;
 using LazyCache;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BankingTool.Api.Controllers
+namespace FinFlow.Api.Controllers
 {
     [ApiController]
     [Authorize]

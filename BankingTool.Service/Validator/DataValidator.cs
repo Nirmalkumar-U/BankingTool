@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Text.RegularExpressions;
-using BankingTool.Model.Dto.BaseDto;
-using BankingTool.Model.Enums;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Enums;
 
-namespace BankingTool.Service.Validator
+namespace FinFlow.Service.Validator
 {
     public static class CustomValidators
     {

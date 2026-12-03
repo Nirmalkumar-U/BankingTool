@@ -1,4 +1,7 @@
-﻿namespace BankingTool.Model.Dto.Response
+using FinPilot.Library.Dto.Appsettings;
+using FinPilot.Library.Dto.SPDto;
+
+namespace FinPilot.Library.Dto.ResponseDto
 {
     public class TokenResponse
     {

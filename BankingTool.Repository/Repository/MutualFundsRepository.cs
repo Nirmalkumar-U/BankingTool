@@ -1,10 +1,11 @@
-﻿using BankingTool.Model.Model;
-using BankingTool.Repository.IRepository;
+using FinFlow.Repository.DataContext;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library.Model;
 using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository.Repository
+namespace FinFlow.Repository.Repository
 {
-    public class MutualFundsRepository(DataContext dataContext) : EntityRepository<MutualFunds>(dataContext), IMutualFundsRepository
+    public class MutualFundsRepository(DataContext.DataContext dataContext) : EntityRepository<MutualFunds>(dataContext), IMutualFundsRepository
     {
         public async Task<List<Scheme>> GetAllScheme()
         {

@@ -1,8 +1,8 @@
-using BankingTool.Cosmos.Models;
-using BankingTool.Cosmos.Service;
+using FinPilot.Api.Models;
+using FinPilot.Api.Service;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BankingTool.Cosmos.Controllers
+namespace FinPilot.Api.Controllers
 {
     [ApiController]
     [Route("api/credit-card-logs")]

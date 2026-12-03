@@ -1,10 +1,10 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.MutualFunds;
-using BankingTool.Model.Model;
-using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.MutualFunds;
+using FinPilot.Library.Model;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.IService;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class MutualFundsService(HttpClient httpClient, IMutualFundsRepository mutualFundsRepository) : IMutualFundsService
     {

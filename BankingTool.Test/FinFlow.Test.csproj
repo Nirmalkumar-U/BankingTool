@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>FinFlow.Test</RootNamespace>
+    <AssemblyName>FinFlow.Test</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
 
@@ -31,10 +33,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BankingTool.Api\BankingTool.Api.csproj" />
-    <ProjectReference Include="..\BankingTool.Model\BankingTool.Model.csproj" />
-    <ProjectReference Include="..\BankingTool.Repository\BankingTool.Repository.csproj" />
-    <ProjectReference Include="..\BankingTool.Service\BankingTool.Service.csproj" />
+    <ProjectReference Include="..\BankingTool.Api\FinFlow.Api.csproj" />
+    <ProjectReference Include="..\BankingTool.Model\FinPilot.Library.csproj" />
+    <ProjectReference Include="..\BankingTool.Repository\FinFlow.Repository.csproj" />
+    <ProjectReference Include="..\BankingTool.Service\FinFlow.Service.csproj" />
   </ItemGroup>
 
   <ItemGroup>

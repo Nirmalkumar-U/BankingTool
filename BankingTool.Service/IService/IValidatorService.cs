@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Dto.BaseDto;
+using FinPilot.Library.Dto.BaseDto;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface IValidatorService
     {

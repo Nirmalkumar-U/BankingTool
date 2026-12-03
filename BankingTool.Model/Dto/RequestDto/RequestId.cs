@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.RequestDtos
+namespace FinPilot.Library.Dto.RequestDtos
 {
     public class RequestId
     {

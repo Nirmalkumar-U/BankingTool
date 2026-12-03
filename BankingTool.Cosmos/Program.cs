@@ -1,4 +1,4 @@
-using BankingTool.Cosmos.Service;
+using FinPilot.Api.Service;
 using Microsoft.Azure.Cosmos;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,10 +10,10 @@ builder.Services.AddControllers();
 builder.Services.AddSingleton(s =>
 {
     var configuration = s.GetRequiredService<IConfiguration>();
-    var endpoint = configuration["CosmosDb:Endpoint"]
-        ?? throw new InvalidOperationException("CosmosDb:Endpoint is not configured.");
-    var key = configuration["CosmosDb:Key"]
-        ?? throw new InvalidOperationException("CosmosDb:Key is not configured.");
+    var endpoint = configuration["FinPilotCosmosDb:Endpoint"]
+        ?? throw new InvalidOperationException("FinPilotCosmosDb:Endpoint is not configured.");
+    var key = configuration["FinPilotCosmosDb:Key"]
+        ?? throw new InvalidOperationException("FinPilotCosmosDb:Key is not configured.");
 
     var options = new CosmosClientOptions
     {
@@ -26,8 +26,9 @@ builder.Services.AddSingleton(s =>
     return new CosmosClient(endpoint, key, options);
 });
 
-builder.Services.AddSingleton<UserLogService>();
-builder.Services.AddSingleton<CreditCardLogService>();
+builder.Services.AddScoped<UserLogService>();
+builder.Services.AddScoped<CreditCardLogService>();
+builder.Services.AddHostedService<CosmosInitializer>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>

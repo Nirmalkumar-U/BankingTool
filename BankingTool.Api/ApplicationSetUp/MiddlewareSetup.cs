@@ -1,6 +1,6 @@
-﻿using BankingTool.Api.Middleware;
+﻿using FinFlow.Api.Middleware;
 
-namespace BankingTool.Api.ApplicationSetUp
+namespace FinFlow.Api.ApplicationSetUp
 {
     public static class MiddlewareSetup
     {

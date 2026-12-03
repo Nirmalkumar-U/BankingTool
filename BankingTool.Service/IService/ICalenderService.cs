@@ -1,7 +1,7 @@
-﻿using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library;
 
-namespace BankingTool.Service.IService
+namespace FinFlow.Service.IService
 {
     public interface ICalenderService
     {

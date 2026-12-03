@@ -1,11 +1,12 @@
-using BankingTool.Model;
-using BankingTool.Model.Dto.BaseDto;
-using BankingTool.Model.Dto.RequestDto.CreditCard;
-using BankingTool.Model.Dto.ResponseDto.CreditCard;
-using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.RequestDto.CreditCard;
+using FinPilot.Library.Dto.ResponseDto.CreditCard;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.IService;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class CreditCardService(
         ICreditCardRepository creditCardRepository, ICreditCardTransactionRepository transactionRepository) : ICreditCardService

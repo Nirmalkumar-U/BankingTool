@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.MutualFunds
+namespace FinPilot.Library.Dto.MutualFunds
 {
     public class MutualFundsDto
     {

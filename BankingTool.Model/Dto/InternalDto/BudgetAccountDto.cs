@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Dto.RequestDtos;
+using FinPilot.Library.Dto.RequestDtos;
 
-namespace BankingTool.Model.Dto.InternalDto
+namespace FinPilot.Library.Dto.InternalDto
 {
     public class BudgetAccountDto : RequestId
     {

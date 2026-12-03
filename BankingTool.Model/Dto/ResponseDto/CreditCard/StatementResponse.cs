@@ -1,6 +1,6 @@
-using BankingTool.Model.Dto.RequestDtos;
+using FinPilot.Library.Dto.RequestDtos;
 
-namespace BankingTool.Model.Dto.ResponseDto.CreditCard
+namespace FinPilot.Library.Dto.ResponseDto.CreditCard
 {
     public class StatementResponseObject
     {

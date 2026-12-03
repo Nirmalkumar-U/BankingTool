@@ -1,7 +1,10 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.Response;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.SPDto;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository
+namespace FinFlow.Repository.IRepository
 {
     public interface IUserRepository
     {

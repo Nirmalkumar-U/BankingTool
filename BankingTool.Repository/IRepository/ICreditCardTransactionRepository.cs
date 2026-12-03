@@ -1,8 +1,8 @@
-using BankingTool.Model;
-using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model.Dto.ResponseDto.CreditCard;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library.Dto.ResponseDto.CreditCard;
+using FinPilot.Library.Model;
 
-namespace BankingTool.Repository.IRepository
+namespace FinFlow.Repository.IRepository
 {
     public interface ICreditCardTransactionRepository
     {

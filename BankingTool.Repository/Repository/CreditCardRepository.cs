@@ -1,10 +1,12 @@
-using BankingTool.Model;
-using BankingTool.Repository.IRepository;
+using FinFlow.Repository.DataContext;
+using FinFlow.Repository.IRepository;
+using FinPilot.Library;
+using FinPilot.Library.Model;
 using Microsoft.EntityFrameworkCore;
 
-namespace BankingTool.Repository.Repository
+namespace FinFlow.Repository.Repository
 {
-    public class CreditCardRepository(DataContext dataContext) : EntityRepository<CreditCard>(dataContext), ICreditCardRepository
+    public class CreditCardRepository(DataContext.DataContext dataContext) : EntityRepository<CreditCard>(dataContext), ICreditCardRepository
     {
         public async Task<CreditCard> GetCreditCardById(int creditCardId)
         {

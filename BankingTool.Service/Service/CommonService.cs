@@ -1,12 +1,12 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.BaseDto;
-using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model.Enums;
-using BankingTool.Model.Model;
-using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library.Enums;
+using FinPilot.Library.Model;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.IService;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class CommonService(IBankAccountRepository bankAccountRepository, IBudgetRepository budgetRepository, IWalletRepository walletRepository) : ICommonService
     {

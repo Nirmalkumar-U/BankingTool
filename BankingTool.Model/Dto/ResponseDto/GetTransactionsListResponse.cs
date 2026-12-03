@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Enums;
+using FinPilot.Library.Enums;
 
-namespace BankingTool.Model.Dto.Response
+namespace FinPilot.Library.Dto.Response
 {
     public class GetTransactionsListResponse
     {

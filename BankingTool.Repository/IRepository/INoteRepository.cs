@@ -1,6 +1,6 @@
-﻿using BankingTool.Model;
+using FinPilot.Library;
 
-namespace BankingTool.Repository.IRepository
+namespace FinFlow.Repository.IRepository
 {
     public interface INoteRepository
     {

@@ -1,36 +1,40 @@
-﻿using BankingTool.Api.Filter;
-using BankingTool.Api.Validators;
-using BankingTool.Model;
-using BankingTool.Model.Dto.RequestDto.User;
-using BankingTool.Model.Dto.Response;
-using BankingTool.Service;
-using BankingTool.Service.IService;
+using FinPilot.Library.Service;
+using FinPilot.Library;
+using FinPilot.Library.Dto.RequestDto.User;
+using FinPilot.Library.Dto.Response;
+using FinFlow.Service;
+using FinFlow.Service.IService;
+using FinFlow.Api.ValidationRuleBuilder;
 using LazyCache;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using FinPilot.Library.Dto.ResponseDto;
 
-namespace BankingTool.Api.Controllers
+namespace FinFlow.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]/[action]")]
 
     public class UserController(IEncriptDecriptService encriptDecriptService, IUserService userService,
-        IValidatorService validatorService, ICacheProvider cacheProvider, IHttpContextAccessor httpContextAccessor) : HandleRequest(validatorService, cacheProvider, httpContextAccessor)
+        IValidatorService validatorService, ICacheProvider cacheProvider, IHttpContextAccessor httpContextAccessor,
+        IConfiguration configuration) : HandleRequest(validatorService, cacheProvider, httpContextAccessor)
     {
         private readonly IEncriptDecriptService _encriptDecriptService = encriptDecriptService;
         private readonly IUserService _userService = userService;
+        private readonly string _encryptionKey = configuration["AppSettings:EncryptionKey"]
+            ?? throw new InvalidOperationException("AppSettings:EncryptionKey is not configured.");
 
         [HttpGet]
         public IActionResult GetEncriptedString(string word)
         {
-            var Result = _encriptDecriptService.EncryptData(word);
-            return new OkObjectResult(Result);
+            var result = _encriptDecriptService.EncryptData(word, _encryptionKey);
+            return new OkObjectResult(result);
         }
         [HttpGet]
         public IActionResult GetDecriptedString(string word)
         {
-            var Result = _encriptDecriptService.DecryptData(word);
-            return new OkObjectResult(Result);
+            var result = _encriptDecriptService.DecryptData(word, _encryptionKey);
+            return new OkObjectResult(result);
         }
 
         [HttpPost]

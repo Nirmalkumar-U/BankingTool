@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.BaseDto
+namespace FinPilot.Library.Dto.BaseDto
 {
     public class ValidationRule
     {

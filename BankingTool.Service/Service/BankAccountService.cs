@@ -1,16 +1,16 @@
-﻿using BankingTool.Model;
-using BankingTool.Model.Dto.BaseDto;
-using BankingTool.Model.Dto.InternalDto;
-using BankingTool.Model.Dto.RequestDto.BankAccount;
-using BankingTool.Model.Dto.Response;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Enums;
-using BankingTool.Model.Model;
-using BankingTool.Repository;
-using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
+using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
+using FinPilot.Library.Dto.InternalDto;
+using FinPilot.Library.Dto.RequestDto.BankAccount;
+using FinPilot.Library.Dto.Response;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Enums;
+using FinPilot.Library.Model;
+using FinFlow.Repository.IRepository;
+using FinFlow.Repository.Constants;
+using FinFlow.Service.IService;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class BankAccountService(IBankAccountRepository bankAccountRepository, IBudgetRepository budgetRepository) : IBankAccountService
     {

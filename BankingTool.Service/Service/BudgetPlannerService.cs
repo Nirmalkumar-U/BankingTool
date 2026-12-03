@@ -1,10 +1,10 @@
-﻿using BankingTool.Model.Dto.RequestDto.BudgetPlanner;
-using BankingTool.Model.Dto.ResponseDto;
-using BankingTool.Model.Model;
-using BankingTool.Repository.IRepository;
-using BankingTool.Service.IService;
+using FinPilot.Library.Dto.RequestDto.BudgetPlanner;
+using FinPilot.Library.Dto.ResponseDto;
+using FinPilot.Library.Model;
+using FinFlow.Repository.IRepository;
+using FinFlow.Service.IService;
 
-namespace BankingTool.Service.Service
+namespace FinFlow.Service.Service
 {
     public class BudgetPlannerService(IBudgetPlannerRepository budgetPlannerRepository) : IBudgetPlannerService
     {

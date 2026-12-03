@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.ErrorCodes
+namespace FinPilot.Library.ErrorCodes
 {
     public static class ResponseMessageDetails
     {

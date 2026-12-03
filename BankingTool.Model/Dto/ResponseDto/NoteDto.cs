@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.ResponseDto
+namespace FinPilot.Library.Dto.ResponseDto
 {
     public class NoteDto
     {

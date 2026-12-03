@@ -1,4 +1,4 @@
-﻿namespace BankingTool.Model.Dto.RequestDto.User
+namespace FinPilot.Library.Dto.RequestDto.User
 {
     public class LoginRequestObject
     {

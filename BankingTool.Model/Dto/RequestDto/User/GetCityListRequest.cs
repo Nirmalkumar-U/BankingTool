@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Dto.RequestDtos;
+using FinPilot.Library.Dto.RequestDtos;
 
-namespace BankingTool.Model.Dto.RequestDto.User
+namespace FinPilot.Library.Dto.RequestDto.User
 {
     public class GetCityListRequestObject
     {

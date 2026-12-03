@@ -1,6 +1,6 @@
-﻿using BankingTool.Model.Dto.BaseDto;
+using FinPilot.Library.Dto.BaseDto;
 
-namespace BankingTool.Model
+namespace FinPilot.Library
 {
     public class ResponseDto<T>
     {

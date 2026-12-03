@@ -1,6 +1,6 @@
-﻿using System.Runtime.Serialization;
+using System.Runtime.Serialization;
 
-namespace BankingTool.Model.Enums
+namespace FinPilot.Library.Enums
 {
     public enum TransactionTypeEnum
     {

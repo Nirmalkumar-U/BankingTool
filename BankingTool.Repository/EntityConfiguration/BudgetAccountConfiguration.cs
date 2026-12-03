@@ -1,8 +1,8 @@
-﻿using BankingTool.Model.Model;
+﻿using FinPilot.Library.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace BankingTool.Repository.EntityConfiguration
+namespace FinFlow.Repository.EntityConfiguration
 {
     internal class BudgetAccountConfiguration : IEntityTypeConfiguration<BudgetAccount>
     {
