@@ -1,4 +1,4 @@
-using FinPilot.Api.Models;
+using FinPilot.Library.CosmosModel;
 using Microsoft.Azure.Cosmos;
 
 namespace FinPilot.Api.Service
@@ -82,7 +82,7 @@ namespace FinPilot.Api.Service
 
                 var replaceResponse = await _container.ReplaceItemAsync(
                     log,
-                    log.Id,
+                    log.id,
                     new PartitionKey(cardNumber));
 
                 return replaceResponse.Resource;

@@ -1,6 +1,5 @@
 using System.Security.Claims;
 using System.Text.Json;
-using FinPilot.Library;
 using FinPilot.Library.Dto.BaseDto;
 using FinPilot.Library.ErrorCodes;
 using FinFlow.Service.IService;

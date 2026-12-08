@@ -1,6 +1,6 @@
 using FinPilot.Library.Dto.ResponseDto;
-using FinPilot.Library;
 using FinPilot.Library.Dto.RequestDto.Note;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Service.IService
 {

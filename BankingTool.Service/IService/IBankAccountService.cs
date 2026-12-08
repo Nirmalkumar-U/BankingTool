@@ -1,4 +1,4 @@
-using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
 using FinPilot.Library.Dto.RequestDto.BankAccount;
 using FinPilot.Library.Dto.Response;
 using FinPilot.Library.Dto.ResponseDto;

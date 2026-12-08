@@ -1,6 +1,4 @@
-using FinPilot.Library.Dto.BaseDto;
-
-namespace FinPilot.Library
+namespace FinPilot.Library.Dto.BaseDto
 {
     public class ResponseDto<T>
     {

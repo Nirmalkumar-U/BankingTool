@@ -14,6 +14,7 @@ import { LoaderService } from '../service/loader.service';
 export class HttpService {
 
   baseUrl = AppSettingsDto.baseUrl;
+  finPilotBaseUrl = AppSettingsDto.finPilotBaseUrl;
   isEncryptionEnabled = AppSettingsDto.isEncryptionEnabled;
   fieldsToEncrypt = AppSettingsDto.fieldsToEncrypt;
   constructor(private localStoreService: LocalStorageService,
@@ -32,6 +33,10 @@ export class HttpService {
     return this.executeRequest(url, this.requestObj(methods.GET, methods.GET), isLoading);
   }
 
+  testGet(url: string, isLoading: boolean = true): Observable<any> {
+    return this.testExecuteRequest(url, this.requestObj(methods.GET, methods.GET), isLoading);
+  }
+
   post(url: string, body: any, isLoading: boolean = true): Observable<any> {
     return this.executeRequest(url, this.requestObj(methods.POST, methods.POST, JSON.stringify(body)), isLoading);
   }
@@ -47,6 +52,51 @@ export class HttpService {
 
           const response = await fetch(this.baseUrl + url, requestInit);
 
+          if (response.status === 498 && !retry) {
+            const success = await this.refreshToken();
+            if (success) {
+              await makeFetch(true);
+              return;
+            } else {
+              throw new Error("Token refresh failed");
+            }
+          }
+
+          const result = await this.handelResponse(response);
+
+          if (isLoading) {
+            this.loaderService.hide();
+          }
+
+          if (result === null || result === undefined) {
+            this.notificationService.show("Internal server error", 'error');
+          }
+
+          observer.next(result);
+          observer.complete();
+        } catch (error) {
+          if (isLoading) {
+            this.loaderService.hide();
+          }
+          observer.error(error);
+          observer.complete();
+        }
+      };
+
+      makeFetch();
+    });
+  }
+
+  testExecuteRequest(url: string, requestObj: any, isLoading: boolean): Observable<any> {
+    return new Observable((observer: Observer<any>) => {
+      const makeFetch = async (retry = false): Promise<void> => {
+        try {
+          let requestInit = this.getFetchObject(requestObj);
+          if (isLoading) {
+            this.loaderService.show();
+          }
+          
+          const response = await fetch(this.finPilotBaseUrl + url, requestInit);
           if (response.status === 498 && !retry) {
             const success = await this.refreshToken();
             if (success) {

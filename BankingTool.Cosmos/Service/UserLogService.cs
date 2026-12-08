@@ -1,4 +1,4 @@
-using FinPilot.Api.Models;
+using FinPilot.Library.CosmosModel;
 using Microsoft.Azure.Cosmos;
 
 namespace FinPilot.Api.Service

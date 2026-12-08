@@ -1,4 +1,4 @@
-using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
 using FinPilot.Library.Dto.RequestDto.Wallet;
 using FinPilot.Library.Dto.ResponseDto;
 using FinPilot.Library.Enums;

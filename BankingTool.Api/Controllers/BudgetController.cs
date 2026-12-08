@@ -1,4 +1,3 @@
-using FinPilot.Library;
 using FinPilot.Library.Dto.RequestDto.BankAccount;
 using FinPilot.Library.Dto.RequestDto.Budget;
 using FinPilot.Library.Dto.ResponseDto;
@@ -7,6 +6,7 @@ using FinFlow.Api.ValidationRuleBuilder;
 using LazyCache;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Api.Controllers
 {

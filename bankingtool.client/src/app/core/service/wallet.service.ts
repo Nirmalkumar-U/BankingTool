@@ -17,7 +17,7 @@ export class WalletService {
     return this.httpService.post('Wallet/CreateWallet', model);
   }
   getWalletList(): Observable<any> {
-    return this.httpService.get('Wallet/GetWalletList');
+    return this.httpService.testGet('Wallet/GetWalletList');
   }
   getWalletDepositInitialLoad(): Observable<any> {
     return this.httpService.get('Wallet/GetWalletDepositInitialLoad');

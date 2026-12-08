@@ -1,4 +1,5 @@
 using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
 using FinPilot.Library.Dto.RequestDto.CreditCard;
 using FinPilot.Library.Dto.ResponseDto.CreditCard;
 

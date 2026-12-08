@@ -1,5 +1,5 @@
 using FinPilot.Library.Dto.InternalDto;
-using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Service.IService
 {

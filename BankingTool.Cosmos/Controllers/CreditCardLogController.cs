@@ -1,5 +1,5 @@
-using FinPilot.Api.Models;
 using FinPilot.Api.Service;
+using FinPilot.Library.CosmosModel;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinPilot.Api.Controllers

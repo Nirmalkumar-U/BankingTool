@@ -1,10 +1,10 @@
-using FinPilot.Library;
 using FinPilot.Library.Dto.MutualFunds;
 using FinPilot.Library.Model;
 using FinFlow.Service.IService;
 using LazyCache;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Api.Controllers
 {

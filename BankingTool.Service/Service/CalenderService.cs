@@ -1,9 +1,9 @@
-using FinPilot.Library;
 using FinPilot.Library.Dto.InternalDto;
 using FinPilot.Library.Enums;
 using FinPilot.Library.Model;
 using FinFlow.Repository.IRepository;
 using FinFlow.Service.IService;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Service.Service
 {

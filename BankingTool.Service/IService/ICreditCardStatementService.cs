@@ -1,4 +1,4 @@
-using FinPilot.Library;
+using FinPilot.Library.Dto.BaseDto;
 using FinPilot.Library.Dto.ResponseDto.CreditCard;
 
 namespace FinFlow.Service.IService

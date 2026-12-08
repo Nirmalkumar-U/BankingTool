@@ -1,10 +1,10 @@
-using FinPilot.Library;
 using FinPilot.Library.Dto.RequestDto.BudgetPlanner;
 using FinPilot.Library.Dto.ResponseDto;
 using FinFlow.Service.IService;
 using LazyCache;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Api.Controllers
 {

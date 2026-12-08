@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace FinPilot.Api.Models
+namespace FinPilot.Library.CosmosModel
 {
     public class UserLog
     {

@@ -2,6 +2,7 @@ using FinPilot.Library;
 using FinPilot.Library.Dto.ResponseDto.CreditCard;
 using FinFlow.Repository.IRepository;
 using FinFlow.Service.IService;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Service.Service
 {

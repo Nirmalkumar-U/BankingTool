@@ -1,11 +1,10 @@
 using Newtonsoft.Json;
 
-namespace FinPilot.Api.Models
+namespace FinPilot.Library.CosmosModel
 {
     public class CreditCardLog
     {
-        [JsonProperty("id")]
-        public string Id { get; set; } = Guid.NewGuid().ToString();
+        public string id { get; set; } = Guid.NewGuid().ToString();
 
         [JsonProperty("amount")]
         public decimal Amount { get; set; }

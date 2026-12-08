@@ -1,8 +1,8 @@
-using FinPilot.Library;
 using FinPilot.Library.Dto.MutualFunds;
 using FinPilot.Library.Model;
 using FinFlow.Repository.IRepository;
 using FinFlow.Service.IService;
+using FinPilot.Library.Dto.BaseDto;
 
 namespace FinFlow.Service.Service
 {
