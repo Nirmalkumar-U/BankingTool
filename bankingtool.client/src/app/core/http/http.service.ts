@@ -37,6 +37,10 @@ export class HttpService {
     return this.testExecuteRequest(url, this.requestObj(methods.GET, methods.GET), isLoading);
   }
 
+  testPost(url: string, body: any, isLoading: boolean = true): Observable<any> {
+    return this.testExecuteRequest(url, this.requestObj(methods.POST, methods.POST, JSON.stringify(body)), isLoading);
+  }
+
   post(url: string, body: any, isLoading: boolean = true): Observable<any> {
     return this.executeRequest(url, this.requestObj(methods.POST, methods.POST, JSON.stringify(body)), isLoading);
   }

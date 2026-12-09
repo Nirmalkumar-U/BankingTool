@@ -2,6 +2,7 @@ using FinPilot.Api.CosmosInitializer;
 using FinPilot.Api.Domain;
 using FinPilot.Api.Service;
 using FinPilot.Library.Service;
+using FluentValidation;
 using Microsoft.Azure.Cosmos;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -33,6 +34,9 @@ builder.Services.AddScoped<IBankAccountService, BankAccountService>();
 builder.Services.AddScoped<IBankAccountDomain, BankAccountDomain>();
 builder.Services.AddScoped<IWalletService, WalletService>();
 builder.Services.AddScoped<IWalletDomain, WalletDomain>();
+builder.Services.AddScoped<IRequestValidationService, RequestValidationService>();
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddScoped<IValidatorFactory, ServiceProviderValidatorFactory>();
 
 // Add services to the container.
 

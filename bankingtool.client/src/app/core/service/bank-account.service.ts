@@ -68,7 +68,7 @@ export class BankAccountService {
     return this.httpService.post('BankAccount/CashWithdraw', model);
   }
   transactionList(model: TransactionListRequestObject): Observable<any> {
-    return this.httpService.post('BankAccount/TransactionList', model);
+    return this.httpService.testPost('BankAccount/TransactionList', model);
   }
 }
 
