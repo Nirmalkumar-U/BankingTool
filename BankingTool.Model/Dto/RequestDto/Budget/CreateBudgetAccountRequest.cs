@@ -1,4 +1,4 @@
-namespace FinPilot.Library.Dto.RequestDto.BankAccount
+namespace FinPilot.Library.Dto.RequestDto.Budget
 {
     public class CreateBudgetAccountRequestObject
     {

@@ -17,7 +17,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\BankingTool.Model\FinPilot.Library.csproj" />
-		<ProjectReference Include="..\BankingTool.Repository\BankingTool.Repository.csproj" />
 		<ProjectReference Include="..\BankingTool.Repository\FinFlow.Repository.csproj" />
 	</ItemGroup>
 

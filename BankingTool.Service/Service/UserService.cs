@@ -21,10 +21,10 @@ namespace FinFlow.Service
 {
     public class UserService(IUserRepository userRepository, IEncriptDecriptService encriptDecriptService,
         IRoleRepository roleRepository, ICommonRepository commonRepository,
-        IConfiguration configuration, IMutualFundsService mutualFundsService) : IUserService
+        IConfiguration configuration, FinFlow.Service.IService.IMutualFundsService mutualFundsService) : IUserService
     {
         private readonly IUserRepository _userRepository = userRepository;
-        private readonly IMutualFundsService _mutualFundsService = mutualFundsService;
+        private readonly FinFlow.Service.IService.IMutualFundsService _mutualFundsService = mutualFundsService;
         private readonly IEncriptDecriptService _encriptDecriptService = encriptDecriptService;
         private readonly IRoleRepository _roleRepository = roleRepository;
         private readonly ICommonRepository _commonRepository = commonRepository;

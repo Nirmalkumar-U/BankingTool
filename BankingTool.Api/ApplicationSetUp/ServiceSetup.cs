@@ -11,6 +11,8 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using FinPilot.Library.Dto.Appsettings;
+using IMutualFundsService = FinFlow.Service.IService.IMutualFundsService;
+using MutualFundsService = FinFlow.Service.Service.MutualFundsService;
 
 namespace FinFlow.Api.ApplicationSetUp
 {

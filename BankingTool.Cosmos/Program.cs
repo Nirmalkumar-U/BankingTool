@@ -32,8 +32,29 @@ builder.Services.AddHttpClient(BaseFinFlowApiService.HttpClientName, client =>
 
 builder.Services.AddScoped<IBankAccountService, BankAccountService>();
 builder.Services.AddScoped<IBankAccountDomain, BankAccountDomain>();
-builder.Services.AddScoped<IWalletService, WalletService>();
+builder.Services.AddScoped<FinPilot.Library.Service.IWalletService, WalletService>(); 
 builder.Services.AddScoped<IWalletDomain, WalletDomain>();
+builder.Services.AddScoped<IBudgetService, BudgetService>();
+builder.Services.AddScoped<IBudgetDomain, BudgetDomain>();
+builder.Services.AddScoped<IBudgetPlannerService, BudgetPlannerService>();
+builder.Services.AddScoped<IBudgetPlannerDomain, BudgetPlannerDomain>();
+builder.Services.AddScoped<IBulkTransactionService, BulkTransactionService>();
+builder.Services.AddScoped<IBulkTransactionDomain, BulkTransactionDomain>();
+builder.Services.AddScoped<ICalenderService, CalenderService>();
+builder.Services.AddScoped<ICalenderDomain, CalenderDomain>();
+builder.Services.AddScoped<INoteService, NoteService>();
+builder.Services.AddScoped<INoteDomain, NoteDomain>();
+builder.Services.AddScoped<ICreditCardService, CreditCardService>();
+builder.Services.AddScoped<ICreditCardDomain, CreditCardDomain>();
+builder.Services.AddScoped<ICreditCardTransactionService, CreditCardTransactionService>();
+builder.Services.AddScoped<ICreditCardTransactionDomain, CreditCardTransactionDomain>();
+builder.Services.AddScoped<ICreditCardStatementService, CreditCardStatementService>();
+builder.Services.AddScoped<ICreditCardStatementDomain, CreditCardStatementDomain>();
+builder.Services.AddScoped<IMutualFundsService, MutualFundsService>();
+builder.Services.AddScoped<IMutualFundsDomain, MutualFundsDomain>();
+builder.Services.AddScoped<FinPilot.Library.Service.IUserService, UserService>();
+builder.Services.AddScoped<IUserDomain, UserDomain>();
+builder.Services.AddScoped<IEncriptDecriptService, EncriptDecriptService>();
 builder.Services.AddScoped<IRequestValidationService, RequestValidationService>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddScoped<IValidatorFactory, ServiceProviderValidatorFactory>();
@@ -97,6 +118,8 @@ builder.Services.AddHostedService<CosmosInitializer>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
+    options.CustomSchemaIds(type => type.FullName?.Replace('+', '.') ?? type.Name);
+
     options.SwaggerDoc("cosmos-v1", new Microsoft.OpenApi.Models.OpenApiInfo
     {
         Title = "BankingTool Cosmos API",

@@ -1,6 +1,6 @@
 using FinPilot.Library.Dto.RequestDtos;
 
-namespace FinPilot.Library.Dto.RequestDto.Budget
+namespace FinPilot.Library.Dto.RequestDto.Wallet
 {
     public class GetWalletTransactionListRequestObject
     {

@@ -14,7 +14,7 @@ namespace FinPilot.Api.Controllers
         [Consumes("application/json")]
         [ProducesResponseType<UserLog>(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<UserLog>> Login([FromBody] LoginRequest request)
+        public async Task<ActionResult<UserLog>> Login([FromBody] UserLogLoginRequest request)
         {
             var userLog = await userLogService.LogUserLoginAsync(request.UserId, request.UserName);
             return CreatedAtAction(nameof(GetByUser), new { userId = request.UserId }, userLog);
@@ -41,5 +41,5 @@ namespace FinPilot.Api.Controllers
         }
     }
 
-    public record LoginRequest(int UserId, string UserName);
+    public record UserLogLoginRequest(int UserId, string UserName);
 }

@@ -9,18 +9,19 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FinPilot.Library.Dto.ResponseDto;
 using FinPilot.Library.Dto.BaseDto;
+using IUserService = FinFlow.Service.IUserService;
 
 namespace FinFlow.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]/[action]")]
 
-    public class UserController(IEncriptDecriptService encriptDecriptService, IUserService userService,
+    public class UserController(IEncriptDecriptService encriptDecriptService, FinFlow.Service.IUserService userService,
         IValidatorService validatorService, ICacheProvider cacheProvider, IHttpContextAccessor httpContextAccessor,
         IConfiguration configuration) : HandleRequest(validatorService, cacheProvider, httpContextAccessor)
     {
         private readonly IEncriptDecriptService _encriptDecriptService = encriptDecriptService;
-        private readonly IUserService _userService = userService;
+        private readonly FinFlow.Service.IUserService _userService = userService;
         private readonly string _encryptionKey = configuration["AppSettings:EncryptionKey"]
             ?? throw new InvalidOperationException("AppSettings:EncryptionKey is not configured.");
 

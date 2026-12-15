@@ -1,4 +1,3 @@
-using FinPilot.Library.Dto.RequestDto.Budget;
 using FinPilot.Library.Dto.RequestDto.Wallet;
 using FinPilot.Library.Dto.ResponseDto;
 using FinFlow.Service.IService;

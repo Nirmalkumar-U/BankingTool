@@ -54,7 +54,7 @@ export class HttpService {
             this.loaderService.show();
           }
 
-          const response = await fetch(this.baseUrl + url, requestInit);
+          const response = await fetch(this.finPilotBaseUrl + url, requestInit);
 
           if (response.status === 498 && !retry) {
             const success = await this.refreshToken();
