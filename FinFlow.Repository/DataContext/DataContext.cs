@@ -22,14 +22,21 @@ namespace FinFlow.Repository.DataContext
         public readonly int CustomerId;
         public DataContext(DbContextOptions<DataContext> dbContextOptions, IHttpContextAccessor httpContextAccessor) : base(dbContextOptions)
         {
-            if (httpContextAccessor.HttpContext.User.Claims.Any())
+            try
             {
-                this.UserId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.UserId))?.Value);
-                this.UserName = httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.UserName))?.Value;
-                this.UserEmail = httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.EmailId))?.Value;
-                this.RoleId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.RoleId))?.Value);
-                this.StaffId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.StaffId))?.Value);
-                this.CustomerId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.CustomerId))?.Value);
+                if (httpContextAccessor.HttpContext != null && httpContextAccessor.HttpContext.User.Claims.Any())
+                {
+                    this.UserId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.UserId))?.Value);
+                    this.UserName = httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.UserName))?.Value;
+                    this.UserEmail = httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.EmailId))?.Value;
+                    this.RoleId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.RoleId))?.Value);
+                    this.StaffId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.StaffId))?.Value);
+                    this.CustomerId = Convert.ToInt32(httpContextAccessor.HttpContext.User?.Claims?.FirstOrDefault(claim => claim.Type == nameof(AppClaimTypes.CustomerId))?.Value);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
             }
         }
 

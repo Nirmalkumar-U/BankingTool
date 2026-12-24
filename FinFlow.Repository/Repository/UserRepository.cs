@@ -44,7 +44,10 @@ namespace FinFlow.Repository
         }
         public async Task<List<int>> GetAllActionIdOfRole(int RoleId)
         {
-            return await dataContext.RoleAccess.Where(x => x.RoleId == RoleId).Select(z => z.ActionId).ToListAsync();
+            return await dataContext.RoleAccess.AsNoTracking()
+                .Where(x => x.RoleId == RoleId)
+                .Select(z => z.ActionId)
+                .ToListAsync();
         }
         public async Task<bool> IsUserExist(string email)
         {
@@ -52,11 +55,13 @@ namespace FinFlow.Repository
         }
         public async Task<Customer> GetCustomerByUserId(int userId)
         {
-            return await dataContext.Customer.FirstOrDefaultAsync(x => x.UserId == userId);
+            return await dataContext.Customer.AsNoTracking()
+                .FirstOrDefaultAsync(x => x.UserId == userId);
         }
         public async Task<Staff> GetStaffByUserId(int userId)
         {
-            return await dataContext.Staff.FirstOrDefaultAsync(x => x.UserId == userId);
+            return await dataContext.Staff.AsNoTracking()
+                .FirstOrDefaultAsync(x => x.UserId == userId);
         }
         public async Task<List<DropDownDto>> GetCityDropDownListByStateId(int stateId)
         {

@@ -21,10 +21,9 @@ namespace FinFlow.Service
 {
     public class UserService(IUserRepository userRepository, IEncriptDecriptService encriptDecriptService,
         IRoleRepository roleRepository, ICommonRepository commonRepository,
-        IConfiguration configuration, FinFlow.Service.IService.IMutualFundsService mutualFundsService) : IUserService
+        IConfiguration configuration) : IUserService
     {
         private readonly IUserRepository _userRepository = userRepository;
-        private readonly FinFlow.Service.IService.IMutualFundsService _mutualFundsService = mutualFundsService;
         private readonly IEncriptDecriptService _encriptDecriptService = encriptDecriptService;
         private readonly IRoleRepository _roleRepository = roleRepository;
         private readonly ICommonRepository _commonRepository = commonRepository;
@@ -114,8 +113,6 @@ namespace FinFlow.Service
 
             var actionPaths = await _userRepository.GetActionsByUserId(user.Id);
             var accessToken = GenerateToken(user.Id.ToString(), claimsList, securityKey, issuer, audience, expiresAt);
-
-            var updateMutualFunds = await _mutualFundsService.InsertDailyMutualFundValue();
 
             response.Response = new()
             {

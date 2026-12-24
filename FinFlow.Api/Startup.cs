@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using FinFlow.Api.ApplicationSetUp;
+using FinFlow.Api.BackgroundServices;
 using FinFlow.Api.CustomeDI;
 
 namespace FinFlow.Api
@@ -16,6 +17,7 @@ namespace FinFlow.Api
             services.AddDefaultService(Configuration);
             services.AddConnection(Configuration);
             services.AddSingletonService();
+            services.AddHostedService<DailyMutualFundUpdateHostedService>();
             services.AddJWTService(Configuration);
         }
         public void Configure(WebApplication app, IWebHostEnvironment env, IHostApplicationLifetime hostApplicationLifetime, IHttpContextAccessor httpContextAccessor)

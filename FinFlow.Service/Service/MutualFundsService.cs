@@ -264,9 +264,28 @@ namespace FinFlow.Service.Service
 
         public async Task<ResponseDto<bool>> InsertDailyMutualFundValue()
         {
+            var result = new ResponseDto<bool>
+            {
+                DropDownList = [],
+                Errors = [],
+                Response = true,
+                StatuCode = 200,
+                Status = true,
+                ValidationErrors = []
+            };
             var funds = await _mutualFundsRepository.GetAllScheme();
+
+            var lastDateMutualFund = await _mutualFundsRepository.GetLastMutualFundsBySchemeId(funds.FirstOrDefault().SchemeId);
+
+            if (lastDateMutualFund.MutualFundDate.Date == DateTime.Today.Date && DateTime.Now.Hour < 20)
+            {
+                return result;
+            }
+            bool skipApiCall = false;
             foreach (var fund in funds)
             {
+                if (skipApiCall == true)
+                    break;
                 var lastMutualFund = await _mutualFundsRepository.GetLastMutualFundsBySchemeId(fund.SchemeId);
                 var schemeCode = fund.SchemeCode;
                 var yesterday = DateTime.Now.AddDays(-1).Date;
@@ -277,7 +296,7 @@ namespace FinFlow.Service.Service
                 var responseFunds = await _httpClient.GetAsync(url);
                 var response = await responseFunds.Content.ReadAsStringAsync();
                 var navResponse = System.Text.Json.JsonSerializer.Deserialize<MutualFundDailyResponse>(response);
-
+                skipApiCall = navResponse!.Data is null || !navResponse!.Data.Any();
                 foreach (var nav in navResponse!.Data)
                 {
                     var mutualFund = new MutualFunds
@@ -289,15 +308,6 @@ namespace FinFlow.Service.Service
                     await _mutualFundsRepository.AddMutualFunds(mutualFund);
                 }
             }
-            var result = new ResponseDto<bool>
-            {
-                DropDownList = [],
-                Errors = [],
-                Response = true,
-                StatuCode = 200,
-                Status = true,
-                ValidationErrors = []
-            };
             return result;
         }
 
