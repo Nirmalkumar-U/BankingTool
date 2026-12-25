@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CreditCardService } from '../../core/service/credit-card.service';
 import { LoaderService } from '../../core/service/loader.service';
@@ -11,9 +11,11 @@ import { CreditCardDashboardInitialLoadResponse } from '../../dto/response/credi
 import { TransactionResponse } from '../../dto/response/credit-card/transaction-response';
 
 @Component({
-  selector: 'app-credit-card-dashboard',
-  templateUrl: './credit-card-dashboard.component.html',
-  styleUrls: ['./credit-card-dashboard.component.css']
+    selector: 'app-credit-card-dashboard',
+    templateUrl: './credit-card-dashboard.component.html',
+    styleUrls: ['./credit-card-dashboard.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreditCardDashboardComponent implements OnInit {
   creditCards: any[] = [];

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { isNullOrEmpty } from '../../core/commonFunction/common-function';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -7,9 +7,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { CreateCreateBudgetAccountRequestObject } from '../../dto/request/budget/create-budget-account-request';
 
 @Component({
-  selector: 'app-create-budget-account',
-  templateUrl: './create-budget-account.component.html',
-  styleUrls: ['./create-budget-account.component.css']
+    selector: 'app-create-budget-account',
+    templateUrl: './create-budget-account.component.html',
+    styleUrls: ['./create-budget-account.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreateBudgetAccountComponent {
   budgetAccountForm: FormGroup;

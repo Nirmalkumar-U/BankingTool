@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Resolve, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { MutualFundsService } from '../service/mutual-funds.service';
 import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { MutualFundsDto, UserInvestmentDto, MutualFundsInitialLoadResponse } from '../../dto/mutual-funds-dto';
@@ -7,7 +7,7 @@ import { MutualFundsDto, UserInvestmentDto, MutualFundsInitialLoadResponse } fro
 @Injectable({
   providedIn: 'root'
 })
-export class InvestmentResolver implements Resolve<ResponseDto<MutualFundsInitialLoadResponse>> {
+export class InvestmentResolver  {
   constructor(private mutualFundsService: MutualFundsService) { }
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {

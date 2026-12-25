@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppRoute } from '../../constant/constant';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -8,9 +8,11 @@ import { CreateChangeBudgetAccountStatusRequestObject } from '../../dto/request/
 import { GetBudgetList, GetBudgetListResponse } from '../../dto/response/get-budget-list-response';
 
 @Component({
-  selector: 'app-budget-list',
-  templateUrl: './budget-list.component.html',
-  styleUrls: ['./budget-list.component.css']
+    selector: 'app-budget-list',
+    templateUrl: './budget-list.component.html',
+    styleUrls: ['./budget-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetListComponent {
   budgetList: GetBudgetList[] = [];

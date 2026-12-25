@@ -1,4 +1,41 @@
-<div class="calendar-container">
-  <full-calendar [options]="calendarOptions"></full-calendar>
-  <button mat-raised-button color="primary" (click)="addEvent()">Add Event</button>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="calendar-page">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow">Schedule</span>
+          <h1>Calendar</h1>
+        </div>
+        <button type="button" class="btn btn-primary add-event-button" (click)="addEvent()">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Add Event
+        </button>
+      </div>
+
+      <div class="card-panel calendar-card-panel">
+        <div class="calendar-toolbar-summary">
+          <div>
+            <h2>Events and Reminders</h2>
+            <p>Plan meetings, reminders and important financial activities.</p>
+          </div>
+          <div class="event-count-badge">
+            <i class="bi bi-calendar2-event" aria-hidden="true"></i>
+            <span>{{ eventCount }} {{ eventCount === 1 ? 'event' : 'events' }}</span>
+          </div>
+        </div>
+
+        <div class="calendar-legend" aria-label="Event type legend">
+          <span><i class="legend-dot meeting"></i>Meeting</span>
+          <span><i class="legend-dot reminder"></i>Reminder</span>
+          <span><i class="legend-dot notes"></i>Notes</span>
+          <span><i class="legend-dot event"></i>Event</span>
+          <span><i class="legend-dot holiday"></i>Holiday</span>
+        </div>
+
+        <div class="calendar-container">
+          <full-calendar [options]="calendarOptions"></full-calendar>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppRoute } from '../../constant/constant';
@@ -8,9 +8,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { GetBudgetPlannerDetailResponse } from '../../dto/response/get-budget-planner-response';
 
 @Component({
-  selector: 'app-budget-planner-form',
-  templateUrl: './budget-planner-form.component.html',
-  styleUrls: ['./budget-planner-form.component.css']
+    selector: 'app-budget-planner-form',
+    templateUrl: './budget-planner-form.component.html',
+    styleUrls: ['./budget-planner-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetPlannerFormComponent implements OnInit {
   budgetPlannerForm: FormGroup;

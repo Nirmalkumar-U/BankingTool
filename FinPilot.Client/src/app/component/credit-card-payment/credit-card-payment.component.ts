@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BudgetService } from '../../core/service/budget.service';
@@ -13,9 +13,11 @@ import { CreateProcessCreditCardPaymentRequestObject } from '../../dto/request/c
 import { CreditCardResponseListObject } from '../../dto/response/credit-card/credit-card-response';
 
 @Component({
-  selector: 'app-credit-card-payment',
-  templateUrl: './credit-card-payment.component.html',
-  styleUrls: ['./credit-card-payment.component.css']
+    selector: 'app-credit-card-payment',
+    templateUrl: './credit-card-payment.component.html',
+    styleUrls: ['./credit-card-payment.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreditCardPaymentComponent implements OnInit {
   creditCardId: number = 0;

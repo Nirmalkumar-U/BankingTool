@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from '../../core/notificationService/notification-service';
 import { CreditCardService } from '../../core/service/credit-card.service';
 import { ResponseDto } from '../../dto/internal-dto/response-dto';
 
 @Component({
-  selector: 'app-credit-card-statement',
-  templateUrl: './credit-card-statement.component.html',
-  styleUrls: ['./credit-card-statement.component.css']
+    selector: 'app-credit-card-statement',
+    templateUrl: './credit-card-statement.component.html',
+    styleUrls: ['./credit-card-statement.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreditCardStatementComponent implements OnInit {
   creditCardId: number = 0;

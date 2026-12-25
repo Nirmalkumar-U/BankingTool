@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TableColumn } from '../../core/component/data-table/data-table.component';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -8,9 +8,11 @@ import { MutualFundsDto, UserInvestmentDto, InsertUserInvestmentRequest, MutualF
 
 
 @Component({
-  selector: 'app-mutual-funds-list',
-  templateUrl: './mutual-funds-list.component.html',
-  styleUrls: ['./mutual-funds-list.component.css']
+    selector: 'app-mutual-funds-list',
+    templateUrl: './mutual-funds-list.component.html',
+    styleUrls: ['./mutual-funds-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MutualFundsListComponent implements OnInit {
   columns: TableColumn[] = [

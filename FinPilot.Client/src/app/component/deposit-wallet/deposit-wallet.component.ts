@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { formatDateForInput, isNullOrEmpty } from '../../core/commonFunction/common-function';
@@ -12,9 +12,11 @@ import { GetAccountBalanceRequestObject } from '../../dto/request/bank-account/g
 import { CreateDepositWalletAmountRequestObject } from '../../dto/request/wallet/deposit-wallet-amount-request';
 
 @Component({
-  selector: 'app-deposit-wallet',
-  templateUrl: './deposit-wallet.component.html',
-  styleUrls: ['./deposit-wallet.component.css']
+    selector: 'app-deposit-wallet',
+    templateUrl: './deposit-wallet.component.html',
+    styleUrls: ['./deposit-wallet.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DepositWalletComponent {
   depositAmountForm: FormGroup;

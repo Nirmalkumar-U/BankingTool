@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { isNullOrEmpty } from '../../core/commonFunction/common-function';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -7,9 +7,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { CreateCreateWallettRequestObject } from '../../dto/request/wallet/create-wallet-request';
 
 @Component({
-  selector: 'app-create-wallet',
-  templateUrl: './create-wallet.component.html',
-  styleUrls: ['./create-wallet.component.css']
+    selector: 'app-create-wallet',
+    templateUrl: './create-wallet.component.html',
+    styleUrls: ['./create-wallet.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreateWalletComponent {
   walletForm: FormGroup;

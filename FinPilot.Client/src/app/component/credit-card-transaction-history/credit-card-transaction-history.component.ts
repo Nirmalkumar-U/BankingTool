@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -9,9 +9,11 @@ import { } from '../../dto/response/credit-card/credit-card-response';
 import { TransactionResponse, TransactionResponseListObject } from '../../dto/response/credit-card/transaction-response';
 
 @Component({
-  selector: 'app-credit-card-transaction',
-  templateUrl: './credit-card-transaction-history.component.html',
-  styleUrls: ['./credit-card-transaction-history.component.css']
+    selector: 'app-credit-card-transaction',
+    templateUrl: './credit-card-transaction-history.component.html',
+    styleUrls: ['./credit-card-transaction-history.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreditCardTransactionHistoryComponent implements OnInit {
   creditCardId: number = 0;

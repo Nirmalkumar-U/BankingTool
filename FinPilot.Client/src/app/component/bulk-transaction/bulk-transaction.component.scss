@@ -168,7 +168,7 @@
 
 .budget-list-wrapper {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -341,7 +341,17 @@
   margin-top: 1rem;
 }
 
+@media (max-width: 991.98px) {
+  .budget-list-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767px) {
+  .budget-list-wrapper {
+    grid-template-columns: 1fr;
+  }
+
   .page-header {
     flex-direction: column;
     align-items: flex-start;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MutualFundsService } from '../../core/service/mutual-funds.service';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -30,9 +30,11 @@ interface SchemeGroup {
 }
 
 @Component({
-  selector: 'app-investment-profile',
-  templateUrl: './investment-profile.component.html',
-  styleUrls: ['./investment-profile.component.css']
+    selector: 'app-investment-profile',
+    templateUrl: './investment-profile.component.html',
+    styleUrls: ['./investment-profile.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class InvestmentProfileComponent implements OnInit {
   investmentProfiles: UserInvestmentProfileDto[] = [];

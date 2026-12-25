@@ -1,5 +1,5 @@
 import { formatDate } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ClaimKey } from '../../constant/constant';
@@ -17,9 +17,11 @@ import { TransactionsListForCustomerRequestObject } from '../../dto/request/bank
 import { GetTransactionsListResponse, GetTransactionsListResponseCardInfo, GetTransactionsListResponseTransactionList } from '../../dto/response/get-transactions-list-response';
 
 @Component({
-  selector: 'app-transactions-list',
-  templateUrl: './transactions-list.component.html',
-  styleUrls: ['./transactions-list.component.css']
+    selector: 'app-transactions-list',
+    templateUrl: './transactions-list.component.html',
+    styleUrls: ['./transactions-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TransactionsListComponent {
   columns: TableColumn[] = [

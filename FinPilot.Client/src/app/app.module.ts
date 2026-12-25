@@ -1,4 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
@@ -12,24 +12,18 @@ import { NotificationPopupComponent } from './core/component/notification-popup/
 import { SharedModule } from './core/component/shared.module';
 import { CoreModule } from './core/core.module';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    LoaderComponent,
-    NotificationPopupComponent,
-    NoteComponent
-  ],
-  imports: [
-    BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
-    HttpClientModule,
-    FormsModule,
-    AppRoutingModule,
-    CoreModule,
-    FontAwesomeModule,
-    BrowserAnimationsModule,
-    SharedModule // Add for shared components/modules
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        LoaderComponent,
+        NotificationPopupComponent,
+        NoteComponent
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        FormsModule,
+        AppRoutingModule,
+        CoreModule,
+        FontAwesomeModule,
+        BrowserAnimationsModule,
+        SharedModule // Add for shared components/modules
+    ], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class AppModule { }

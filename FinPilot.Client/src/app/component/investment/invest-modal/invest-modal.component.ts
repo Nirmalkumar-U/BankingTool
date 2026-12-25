@@ -1,11 +1,13 @@
-import { Component, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MutualFundsDto, InsertUserInvestmentRequest } from '../../../dto/mutual-funds-dto';
 
 @Component({
-  selector: 'app-invest-modal',
-  templateUrl: './invest-modal.component.html',
-  styleUrls: ['./invest-modal.component.css']
+    selector: 'app-invest-modal',
+    templateUrl: './invest-modal.component.html',
+    styleUrls: ['./invest-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class InvestModalComponent {
   @Input() mutualFundsList: MutualFundsDto[] = [];

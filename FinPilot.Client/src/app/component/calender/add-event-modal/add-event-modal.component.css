@@ -1,14 +1,78 @@
 .modal-container {
-  padding: 20px;
+  padding: 0;
 }
 
-mat-form-field, mat-checkbox {
+.event-dialog-header {
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px solid #edf2f9;
+  background: linear-gradient(135deg, #f8fbff, #eef4ff);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #5a6b87;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.event-dialog-header h2 {
+  margin: 0;
+  color: #1f2a3d;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+mat-dialog-content {
+  max-height: 70vh;
+  padding: 1.25rem;
+}
+
+.modal-container form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.75rem;
+}
+
+mat-form-field,
+mat-checkbox {
   width: 100%;
-  margin-bottom: 16px;
+}
+
+.modal-container form > mat-form-field:nth-of-type(n+5),
+.modal-container form > mat-checkbox,
+.modal-container mat-dialog-actions {
+  grid-column: 1 / -1;
+}
+
+mat-checkbox {
+  margin: 0.25rem 0 0.75rem;
 }
 
 mat-dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  width: 100%;
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid #edf2f9;
+  gap: 0.65rem;
+}
+
+mat-dialog-actions button {
+  min-height: 42px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 599.98px) {
+  .modal-container form {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-container form > mat-form-field,
+  .modal-container form > mat-checkbox,
+  .modal-container mat-dialog-actions {
+    grid-column: 1;
+  }
 }

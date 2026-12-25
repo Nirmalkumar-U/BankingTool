@@ -25,24 +25,31 @@
                 <th scope="col">Action</th>
               </tr>
             </thead>
-            <tbody *ngIf="budgetList && budgetList != null && budgetList.length != 0; else noRecords">
-              <tr *ngFor="let trans of budgetList">
-                <td><a style="cursor: pointer;" class="text-secondary" (click)="getBudgetTransactionList(trans.budgetAccountId)">{{ trans.budgetName }}</a></td>
-                <td>{{ trans.budgetNumber }}</td>
-                <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
-                <td>
-                  <button class="btn btn-primary btn-sm" *ngIf="trans.budgetStatus == 'InActive'" (click)="changeStatus(trans.budgetAccountId)">Active</button>
-                  <button class="btn btn-danger btn-sm" *ngIf="trans.budgetStatus == 'Active'" (click)="changeStatus(trans.budgetAccountId)">InActive</button>
-                </td>
-              </tr>
-            </tbody>
-            <ng-template #noRecords>
+            @if (budgetList && budgetList != null && budgetList.length != 0) {
+              <tbody>
+                @for (trans of budgetList; track trans) {
+                  <tr>
+                    <td><a style="cursor: pointer;" class="text-secondary" (click)="getBudgetTransactionList(trans.budgetAccountId)">{{ trans.budgetName }}</a></td>
+                    <td>{{ trans.budgetNumber }}</td>
+                    <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
+                    <td>
+                      @if (trans.budgetStatus == 'InActive') {
+                        <button class="btn btn-primary btn-sm" (click)="changeStatus(trans.budgetAccountId)">Active</button>
+                      }
+                      @if (trans.budgetStatus == 'Active') {
+                        <button class="btn btn-danger btn-sm" (click)="changeStatus(trans.budgetAccountId)">InActive</button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            } @else {
               <tbody>
                 <tr>
                   <td colspan="9" class="text-center">No records found</td>
                 </tr>
               </tbody>
-            </ng-template>
+            }
           </table>
         </div>
       </div>
@@ -54,36 +61,45 @@
             {{ isInactiveBudgetListOpen ? 'Hide' : 'Show' }}
           </button>
         </div>
-        <div class="table-responsive" *ngIf="isInactiveBudgetListOpen">
-          <table class="table caption-top">
-            <thead>
-              <tr>
-                <th scope="col">Budget Name</th>
-                <th scope="col">Budget Number</th>
-                <th scope="col">Balance</th>
-                <th scope="col">Action</th>
-              </tr>
-            </thead>
-            <tbody *ngIf="inActiveBudgetList && inActiveBudgetList != null && inActiveBudgetList.length != 0; else inActiveNoRecords">
-              <tr *ngFor="let trans of inActiveBudgetList">
-                <td><a style="cursor: pointer;" class="text-secondary" (click)="getBudgetTransactionList(trans.budgetAccountId)">{{ trans.budgetName }}</a></td>
-                <td>{{ trans.budgetNumber }}</td>
-                <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
-                <td>
-                  <button class="btn btn-primary btn-sm" *ngIf="trans.budgetStatus == 'InActive'" (click)="changeStatus(trans.budgetAccountId)">Active</button>
-                  <button class="btn btn-danger btn-sm" *ngIf="trans.budgetStatus == 'Active'" (click)="changeStatus(trans.budgetAccountId)">InActive</button>
-                </td>
-              </tr>
-            </tbody>
-            <ng-template #inActiveNoRecords>
-              <tbody>
+        @if (isInactiveBudgetListOpen) {
+          <div class="table-responsive">
+            <table class="table caption-top">
+              <thead>
                 <tr>
-                  <td colspan="9" class="text-center">No records found</td>
+                  <th scope="col">Budget Name</th>
+                  <th scope="col">Budget Number</th>
+                  <th scope="col">Balance</th>
+                  <th scope="col">Action</th>
                 </tr>
-              </tbody>
-            </ng-template>
-          </table>
-        </div>
+              </thead>
+              @if (inActiveBudgetList && inActiveBudgetList != null && inActiveBudgetList.length != 0) {
+                <tbody>
+                  @for (trans of inActiveBudgetList; track trans) {
+                    <tr>
+                      <td><a style="cursor: pointer;" class="text-secondary" (click)="getBudgetTransactionList(trans.budgetAccountId)">{{ trans.budgetName }}</a></td>
+                      <td>{{ trans.budgetNumber }}</td>
+                      <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
+                      <td>
+                        @if (trans.budgetStatus == 'InActive') {
+                          <button class="btn btn-primary btn-sm" (click)="changeStatus(trans.budgetAccountId)">Active</button>
+                        }
+                        @if (trans.budgetStatus == 'Active') {
+                          <button class="btn btn-danger btn-sm" (click)="changeStatus(trans.budgetAccountId)">InActive</button>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              } @else {
+                <tbody>
+                  <tr>
+                    <td colspan="9" class="text-center">No records found</td>
+                  </tr>
+                </tbody>
+              }
+            </table>
+          </div>
+        }
       </div>
     </div>
   </div>

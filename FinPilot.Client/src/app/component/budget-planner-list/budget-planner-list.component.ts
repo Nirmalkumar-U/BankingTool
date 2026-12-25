@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppRoute } from '../../constant/constant';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -7,9 +7,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { GetBudgetPlannerList, GetBudgetPlannerListResponse } from '../../dto/response/get-budget-planner-response';
 
 @Component({
-  selector: 'app-budget-planner-list',
-  templateUrl: './budget-planner-list.component.html',
-  styleUrls: ['./budget-planner-list.component.css']
+    selector: 'app-budget-planner-list',
+    templateUrl: './budget-planner-list.component.html',
+    styleUrls: ['./budget-planner-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetPlannerListComponent implements OnInit {
   budgetPlannerList: GetBudgetPlannerList[] = [];

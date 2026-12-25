@@ -24,138 +24,149 @@
             <div class="row">
               <div class="col-md-3">
                 <label class="form-label">Search</label>
-                <input type="text" class="form-control" formControlName="searchText" 
-                       placeholder="Description, merchant, or reference" (input)="applyFilters()">
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Type</label>
-                <select class="form-select" formControlName="transactionType" (change)="applyFilters()">
-                  <option value="">All Types</option>
-                  <option *ngFor="let type of transactionTypes" [value]="type">{{ type }}</option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">Status</label>
-                <select class="form-select" formControlName="status" (change)="applyFilters()">
-                  <option value="">All Statuses</option>
-                  <option *ngFor="let status of transactionStatuses" [value]="status">{{ status }}</option>
-                </select>
-              </div>
-              <div class="col-md-3 d-flex align-items-end">
-                <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()">
-                  Reset Filters
-                </button>
-              </div>
-            </div>
-            <div class="row mt-3">
-              <div class="col-md-3">
-                <label class="form-label">From Date</label>
-                <input type="date" class="form-control" formControlName="fromDate" (change)="applyFilters()">
-              </div>
-              <div class="col-md-3">
-                <label class="form-label">To Date</label>
-                <input type="date" class="form-control" formControlName="toDate" (change)="applyFilters()">
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Transactions Table -->
-  <div class="row">
-    <div class="col-md-12">
-      <div class="table-responsive">
-        <table class="table table-striped table-hover">
-          <thead>
-            <tr>
-              <th>Date & Time</th>
-              <th>Description</th>
-              <th>Type</th>
-              <th>Merchant</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngIf="filteredTransactions.length === 0">
-              <td colspan="7" class="text-center py-4 text-muted">
-                <i class="bi bi-inbox me-2"></i>No matching transactions
-              </td>
-            </tr>
-            <tr *ngFor="let transaction of filteredTransactions" (click)="viewTransactionDetails(transaction)">
-              <td>{{ formatTransactionDate(transaction.transactionDate) }}</td>
-              <td>{{ transaction.description }}</td>
-              <td>
-                <span [class]="getTransactionTypeClass(transaction.transactionType)">
-                  {{ transaction.transactionType }}
-                </span>
-              </td>
-              <td>{{ transaction.merchantName || '-' }}</td>
-              <td class="font-weight-bold" [class.text-danger]="transaction.transactionType === 'Purchase'">
-                {{ formatCurrency(transaction.amount) }}
-              </td>
-              <td>
-                <span [class]="getStatusClass(transaction.transactionStatus)">
-                  {{ transaction.transactionStatus }}
-                </span>
-              </td>
-              <td>
-                <div class="btn-group btn-group-sm" role="group">
-                  <button type="button" class="btn btn-sm btn-outline-info" 
-                          (click)="viewTransactionDetails(transaction); $event.stopPropagation()">
-                    <i class="bi bi-eye"></i>
+                <input type="text" class="form-control" formControlName="searchText"
+                  placeholder="Description, merchant, or reference" (input)="applyFilters()">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Type</label>
+                  <select class="form-select" formControlName="transactionType" (change)="applyFilters()">
+                    <option value="">All Types</option>
+                    @for (type of transactionTypes; track type) {
+                      <option [value]="type">{{ type }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Status</label>
+                  <select class="form-select" formControlName="status" (change)="applyFilters()">
+                    <option value="">All Statuses</option>
+                    @for (status of transactionStatuses; track status) {
+                      <option [value]="status">{{ status }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                  <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()">
+                    Reset Filters
                   </button>
                 </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Pagination -->
-      <nav aria-label="Page navigation" *ngIf="totalPages > 1" class="mt-4">
-        <ul class="pagination justify-content-center">
-          <li class="page-item" [class.disabled]="currentPage === 1">
-            <button class="page-link" (click)="goToPage(1)" [disabled]="currentPage === 1">First</button>
-          </li>
-          <li class="page-item" [class.disabled]="currentPage === 1">
-            <button class="page-link" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Previous</button>
-          </li>
-          <li class="page-item active">
-            <span class="page-link">Page {{ currentPage }} of {{ totalPages }}</span>
-          </li>
-          <li class="page-item" [class.disabled]="currentPage === totalPages">
-            <button class="page-link" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
-          </li>
-          <li class="page-item" [class.disabled]="currentPage === totalPages">
-            <button class="page-link" (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages">Last</button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Transaction Details Modal -->
-  <div class="modal fade" id="transactionDetailsModal" tabindex="-1" [class.show]="showDetailsModal" 
-       [style.display]="showDetailsModal ? 'block' : 'none'" role="dialog">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Transaction Details</h5>
-          <button type="button" class="btn-close" (click)="closeDetailsModal()"></button>
+              </div>
+              <div class="row mt-3">
+                <div class="col-md-3">
+                  <label class="form-label">From Date</label>
+                  <input type="date" class="form-control" formControlName="fromDate" (change)="applyFilters()">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">To Date</label>
+                  <input type="date" class="form-control" formControlName="toDate" (change)="applyFilters()">
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
-        <div class="modal-body" *ngIf="selectedTransaction">
-          <div class="row">
-            <div class="col-md-6">
-              <p><strong>Date:</strong> {{ formatTransactionDate(selectedTransaction.transactionDate) }}</p>
-              <p><strong>Type:</strong> <span [class]="getTransactionTypeClass(selectedTransaction.transactionType)">
+      </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="row">
+      <div class="col-md-12">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (filteredTransactions.length === 0) {
+                <tr>
+                  <td colspan="7" class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox me-2"></i>No matching transactions
+                  </td>
+                </tr>
+              }
+              @for (transaction of filteredTransactions; track transaction) {
+                <tr (click)="viewTransactionDetails(transaction)">
+                  <td>{{ formatTransactionDate(transaction.transactionDate) }}</td>
+                  <td>{{ transaction.description }}</td>
+                  <td>
+                    <span [class]="getTransactionTypeClass(transaction.transactionType)">
+                      {{ transaction.transactionType }}
+                    </span>
+                  </td>
+                  <td>{{ transaction.merchantName || '-' }}</td>
+                  <td class="font-weight-bold" [class.text-danger]="transaction.transactionType === 'Purchase'">
+                    {{ formatCurrency(transaction.amount) }}
+                  </td>
+                  <td>
+                    <span [class]="getStatusClass(transaction.transactionStatus)">
+                      {{ transaction.transactionStatus }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                      <button type="button" class="btn btn-sm btn-outline-info"
+                        (click)="viewTransactionDetails(transaction); $event.stopPropagation()">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        @if (totalPages > 1) {
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+              <li class="page-item" [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="goToPage(1)" [disabled]="currentPage === 1">First</button>
+              </li>
+              <li class="page-item" [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Previous</button>
+              </li>
+              <li class="page-item active">
+                <span class="page-link">Page {{ currentPage }} of {{ totalPages }}</span>
+              </li>
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <button class="page-link" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+              </li>
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <button class="page-link" (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages">Last</button>
+              </li>
+            </ul>
+          </nav>
+        }
+      </div>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div class="modal fade" id="transactionDetailsModal" tabindex="-1" [class.show]="showDetailsModal"
+      [style.display]="showDetailsModal ? 'block' : 'none'" role="dialog">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Transaction Details</h5>
+            <button type="button" class="btn-close" (click)="closeDetailsModal()"></button>
+          </div>
+          @if (selectedTransaction) {
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <p><strong>Date:</strong> {{ formatTransactionDate(selectedTransaction.transactionDate) }}</p>
+                  <p><strong>Type:</strong> <span [class]="getTransactionTypeClass(selectedTransaction.transactionType)">
                 {{ selectedTransaction.transactionType }}</span></p>
-              <p><strong>Amount:</strong> <strong>{{ formatCurrency(selectedTransaction.amount) }}</strong></p>
-              <p><strong>Status:</strong> <span [class]="getStatusClass(selectedTransaction.transactionStatus)">
-                {{ selectedTransaction.transactionStatus }}</span></p>
+                <p><strong>Amount:</strong> <strong>{{ formatCurrency(selectedTransaction.amount) }}</strong></p>
+                <p><strong>Status:</strong> <span [class]="getStatusClass(selectedTransaction.transactionStatus)">
+              {{ selectedTransaction.transactionStatus }}</span></p>
             </div>
             <div class="col-md-6">
               <p><strong>Description:</strong> {{ selectedTransaction.description }}</p>
@@ -165,13 +176,14 @@
             </div>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" (click)="closeDetailsModal()">Close</button>
-        </div>
+      }
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeDetailsModal()">Close</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Modal Backdrop -->
-  <div class="modal-backdrop fade" [class.show]="showDetailsModal" [style.display]="showDetailsModal ? 'block' : 'none'"></div>
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade" [class.show]="showDetailsModal" [style.display]="showDetailsModal ? 'block' : 'none'"></div>
 </div>

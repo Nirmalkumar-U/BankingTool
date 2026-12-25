@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
@@ -301,8 +301,7 @@ const routes: Routes = [
         component: CreditCardManagementComponent
     }
 ];
-@NgModule({
-    declarations: [
+@NgModule({ declarations: [
         HomeComponent,
         LoginComponent,
         AddEditRoleComponent,
@@ -344,15 +343,10 @@ const routes: Routes = [
         CreditCardPaymentComponent,
         CreditCardStatementComponent,
         CreditCardManagementComponent
-    ],
-    imports: [
-        RouterModule.forChild(routes),
+    ], imports: [RouterModule.forChild(routes),
         CommonModule,
         FormsModule,
-        HttpClientModule,
         ReactiveFormsModule,
         SharedModule,
-        FullCalendarModule
-    ]
-})
+        FullCalendarModule], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class ComponentModule { }

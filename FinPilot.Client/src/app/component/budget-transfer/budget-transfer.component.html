@@ -17,7 +17,9 @@
             <label class="form-label">From Account</label>
             <select class="form-select" formControlName="fromAccountId" required>
               <option value="">Select</option>
-              <option *ngFor="let fa of fromList" [ngValue]="fa.key">{{ fa.value }}</option>
+              @for (fa of fromList; track fa) {
+                <option [ngValue]="fa.key">{{ fa.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select Account...
@@ -58,20 +60,26 @@
                     </tr>
                   </thead>
                   <tbody formArrayName="budgetAccount">
-                    <tr *ngFor="let budget of budgetAccount.controls; let i = index" [formGroupName]="i">
-                      <td>
-                        <select class="form-select" formControlName="budgetAccountId" required>
-                          <option value="">Select</option>
-                          <option *ngFor="let ta of budgetAccountList" [ngValue]="ta.key">{{ ta.value }}</option>
-                        </select>
-                      </td>
-                      <td>
-                        <input type="number" class="form-control" formControlName="budgetAmount" required />
-                      </td>
-                      <td>
-                        <button *ngIf="i > 0" type="button" class="btn btn-danger btn-sm" (click)="removeBudgetAccount(i)">X</button>
-                      </td>
-                    </tr>
+                    @for (budget of budgetAccount.controls; track budget; let i = $index) {
+                      <tr [formGroupName]="i">
+                        <td>
+                          <select class="form-select" formControlName="budgetAccountId" required>
+                            <option value="">Select</option>
+                            @for (ta of budgetAccountList; track ta) {
+                              <option [ngValue]="ta.key">{{ ta.value }}</option>
+                            }
+                          </select>
+                        </td>
+                        <td>
+                          <input type="number" class="form-control" formControlName="budgetAmount" required />
+                        </td>
+                        <td>
+                          @if (i > 0) {
+                            <button type="button" class="btn btn-danger btn-sm" (click)="removeBudgetAccount(i)">X</button>
+                          }
+                        </td>
+                      </tr>
+                    }
                   </tbody>
                 </table>
               </div>

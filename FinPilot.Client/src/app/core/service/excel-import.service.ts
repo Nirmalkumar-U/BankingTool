@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import * as XLSX from 'xlsx';
 
 export interface ParsedTransaction {
   transactionNo: string;
@@ -35,82 +34,70 @@ export class ExcelImportService {
    * - Sheet 1: Transaction table with columns (TransactionNo, Category, FromAccount, ToAccount, Amount, Description, Date, Tag)
    * - Sheet 2: Budget table with columns (TransactionNo, BudgetAccount, Amount)
    */
-  parseExcelFile(file: File): Promise<ExcelParseResult> {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
+  async parseExcelFile(file: File): Promise<ExcelParseResult> {
+    try {
+      const { default: readXlsxFile } = await import('read-excel-file/universal-single-thread');
 
-      reader.onload = (event: any) => {
-        try {
-          const data = event.target.result;
-          const workbook = XLSX.read(data, { type: 'array' });
+      let timeoutId: ReturnType<typeof setTimeout> | undefined;
+      const workbookPromise = readXlsxFile(file);
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = setTimeout(() => reject(new Error('Excel parsing timed out. The file may be corrupted or too large.')), 30000);
+      });
 
-          if (workbook.SheetNames.length < 2) {
-            resolve({
-              success: false,
-              transactions: [],
-              errors: ['Excel file must contain at least 2 sheets (Transactions and Budgets)']
-            });
-            return;
-          }
+      const workbook = await Promise.race([workbookPromise, timeoutPromise]);
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
 
-          // Parse transaction table (first sheet)
-          const transactionSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const transactions = this.parseTransactionTable(transactionSheet);
-
-          if (transactions.errors.length > 0) {
-            resolve({
-              success: false,
-              transactions: [],
-              errors: transactions.errors
-            });
-            return;
-          }
-
-          // Parse budget table (second sheet)
-          const budgetSheet = workbook.Sheets[workbook.SheetNames[1]];
-          const budgets = this.parseBudgetTable(budgetSheet);
-
-          if (budgets.errors.length > 0) {
-            resolve({
-              success: false,
-              transactions: [],
-              errors: budgets.errors
-            });
-            return;
-          }
-
-          // Map budgets to transactions
-          const mappedTransactions = this.mapBudgetsToTransactions(transactions.data, budgets.data);
-
-          resolve({
-            success: true,
-            transactions: mappedTransactions,
-            errors: []
-          });
-        } catch (error: any) {
-          resolve({
-            success: false,
-            transactions: [],
-            errors: [`Error parsing Excel file: ${error.message}`]
-          });
-        }
-      };
-
-      reader.onerror = () => {
-        resolve({
+      if (workbook.length < 1) {
+        return {
           success: false,
           transactions: [],
-          errors: ['Error reading file']
-        });
-      };
+          errors: ['Excel file must contain a Transactions sheet']
+        };
+      }
 
-      reader.readAsArrayBuffer(file);
-    });
+      const transactionRows = this.sheetToObjects(workbook[0].data);
+      const transactions = this.parseTransactionTable(transactionRows);
+
+      if (transactions.errors.length > 0) {
+        return { success: false, transactions: [], errors: transactions.errors };
+      }
+
+      const budgetRows = workbook.length > 1 ? this.sheetToObjects(workbook[1].data) : [];
+      const budgets = this.parseBudgetTable(budgetRows);
+
+      if (budgets.errors.length > 0) {
+        return { success: false, transactions: [], errors: budgets.errors };
+      }
+
+      return {
+        success: true,
+        transactions: this.mapBudgetsToTransactions(transactions.data, budgets.data),
+        errors: []
+      };
+    } catch (error: any) {
+      return {
+        success: false,
+        transactions: [],
+        errors: [`Error parsing Excel file: ${error.message}`]
+      };
+    }
   }
 
-  private parseTransactionTable(sheet: XLSX.WorkSheet): { data: ParsedTransaction[]; errors: string[] } {
+  private sheetToObjects(data: unknown[][]): Record<string, unknown>[] {
+    if (data.length === 0) {
+      return [];
+    }
+
+    const headers = data[0].map(value => String(value ?? '').trim());
+    return data.slice(1)
+      .filter(row => row.some(value => value !== null && value !== undefined && String(value).trim() !== ''))
+      .map(row => Object.fromEntries(headers.map((header, index) => [header, row[index]])));
+  }
+
+  private parseTransactionTable(rows: Record<string, unknown>[]): { data: ParsedTransaction[]; errors: string[] } {
     try {
-      const rows = XLSX.utils.sheet_to_json(sheet);
 
       if (rows.length === 0) {
         return {
@@ -158,9 +145,8 @@ export class ExcelImportService {
     }
   }
 
-  private parseBudgetTable(sheet: XLSX.WorkSheet): { data: any[]; errors: string[] } {
+  private parseBudgetTable(rows: Record<string, unknown>[]): { data: any[]; errors: string[] } {
     try {
-      const rows = XLSX.utils.sheet_to_json(sheet);
 
       if (rows.length === 0) {
         return {

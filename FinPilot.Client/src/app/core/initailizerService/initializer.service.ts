@@ -1,7 +1,6 @@
 import { PlatformLocation } from '@angular/common';
 import { Injectable } from '@angular/core';
 import { IntegrateService } from './integrate.service';
-import * as _ from 'lodash';
 import { AppSettingsDto } from '../../dto/internal-dto/app-settings-dto';
 
 @Injectable({
@@ -22,7 +21,7 @@ export class InitializerService {
         let appBaseUrl = this.stripTrailingSlash(this.getDocumentOrigin() + this.getBaseHref());
         console.log('appBaseUrl: ' + appBaseUrl);
         this._appConfig.getAppConfiguration().subscribe((response: any) => {
-          _.merge(AppSettingsDto, response);
+          Object.assign(AppSettingsDto, response);
           resolve(true);
         });
       });

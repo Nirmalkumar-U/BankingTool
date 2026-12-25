@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { PageTitle } from '../../constant/constant';
@@ -12,9 +12,11 @@ import { CreateGetToAccountListExcludedByAccountIdRequestObject, GetToAccountLis
 import { getTransferAmountRequestObject } from '../../dto/request/bank-account/transfer-amount-request';
 
 @Component({
-  selector: 'app-transfer-amount',
-  templateUrl: './transfer-amount.component.html',
-  styleUrls: ['./transfer-amount.component.css']
+    selector: 'app-transfer-amount',
+    templateUrl: './transfer-amount.component.html',
+    styleUrls: ['./transfer-amount.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TransferAmountComponent {
   transferAmountForm: FormGroup;

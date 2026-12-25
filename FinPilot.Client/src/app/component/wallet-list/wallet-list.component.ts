@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppRoute } from '../../constant/constant';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -8,9 +8,11 @@ import { CreateChangeWalletStatusRequestObject } from '../../dto/request/wallet/
 import { GetWalletList, GetWalletListResponse } from '../../dto/response/get-wallet-list-response';
 
 @Component({
-  selector: 'app-wallet-list',
-  templateUrl: './wallet-list.component.html',
-  styleUrls: ['./wallet-list.component.css']
+    selector: 'app-wallet-list',
+    templateUrl: './wallet-list.component.html',
+    styleUrls: ['./wallet-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WalletListComponent {
   walletList: GetWalletList[] = [];

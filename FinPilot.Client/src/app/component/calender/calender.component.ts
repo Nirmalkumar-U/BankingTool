@@ -1,10 +1,15 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { CalendarOptions, EventClickArg, EventMountArg } from '@fullcalendar/core';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import listPlugin from '@fullcalendar/list';
-import rrulePlugin from '@fullcalendar/rrule';
-import timeGridPlugin from '@fullcalendar/timegrid';
+import {
+  CalendarOptions,
+  EventClickInfo,
+  EventDisplayInfo,
+  MountInfo
+} from '@fullcalendar/angular';
+import dayGridPlugin from '@fullcalendar/angular/daygrid';
+import listPlugin from '@fullcalendar/angular/list';
+import timeGridPlugin from '@fullcalendar/angular/timegrid';
+import monarchThemePlugin from '@fullcalendar/angular/themes/monarch';
 import { NotificationService } from '../../core/notificationService/notification-service';
 import { CalenderService } from '../../core/service/calender.service';
 import { ResponseDto } from '../../dto/internal-dto/response-dto';
@@ -27,16 +32,23 @@ export interface CalendarEvent {
 }
 
 @Component({
-  selector: 'app-calender',
-  templateUrl: './calender.component.html',
-  styleUrls: ['./calender.component.css']
+    selector: 'app-calender',
+    templateUrl: './calender.component.html',
+    styleUrls: ['./calender.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CalenderComponent {
 
+  eventCount = 0;
 
   calendarOptions: CalendarOptions = {
-    plugins: [dayGridPlugin, timeGridPlugin, listPlugin, rrulePlugin],
+    plugins: [monarchThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin],
     initialView: 'timeGridWeek',
+    height: 620,
+    dayMaxEvents: 3,
+    nowIndicator: true,
+    weekends: true,
     headerToolbar: {
       left: 'prev,next today',
       center: 'title',
@@ -75,8 +87,10 @@ export class CalenderComponent {
             description: dto.description || undefined
           }
         }));
+        this.eventCount = mappedEvents.length;
         this.calendarOptions.events = mappedEvents;
       } else {
+        this.eventCount = 0;
         let messageList: string[] = [];
         if (Array.isArray(response?.errors) && response?.errors)
           messageList = [...response?.errors?.map(x => x.errorMessage), ...response?.validationErrors?.map(x => x.errorMessage)]
@@ -89,13 +103,13 @@ export class CalenderComponent {
     });
   }
 
-  handleEventClick(arg: EventClickArg): void {
+  handleEventClick(arg: EventClickInfo): void {
     const event = arg.event;
     const eventDetails = `Title: ${event.title}\nType: ${event.extendedProps['type']}\nStart: ${event.start}\nEnd: ${event.end || 'N/A'}`;
     alert(eventDetails); // Replace with a modal or custom UI
   }
 
-  handleEventDidMount(arg: EventMountArg): void {
+  handleEventDidMount(arg: MountInfo<EventDisplayInfo>): void {
     const eventType = arg.event.extendedProps['type'];
     let backgroundColor: string;
 
@@ -122,7 +136,9 @@ export class CalenderComponent {
 
   addEvent(): void {
     const dialogRef = this.dialog.open(AddEventModalComponent, {
-      width: '400px'
+      width: '560px',
+      maxWidth: '95vw',
+      panelClass: 'calendar-event-dialog'
     });
 
     dialogRef.afterClosed().subscribe((result: CalendarEventDto) => {

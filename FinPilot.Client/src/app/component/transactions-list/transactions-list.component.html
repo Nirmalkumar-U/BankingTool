@@ -6,9 +6,11 @@
           <span class='eyebrow'>Account activity</span>
           <h1>Transactions</h1>
         </div>
-        <div class='header-badge' *ngIf="accountInfo && accountInfo != null">
-          {{accountInfo.accountType || 'Account'}}
-        </div>
+        @if (accountInfo && accountInfo != null) {
+          <div class='header-badge'>
+            {{accountInfo.accountType || 'Account'}}
+          </div>
+        }
       </div>
 
       <div class='card-panel selection-panel'>
@@ -17,7 +19,9 @@
             <label class="form-label">Bank</label>
             <select class="form-select" formControlName="bankId" required>
               <option value="">Select</option>
-              <option *ngFor="let bank of bankList" [ngValue]="bank.key">{{ bank.value }}</option>
+              @for (bank of bankList; track bank) {
+                <option [ngValue]="bank.key">{{ bank.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select Bank...
@@ -28,7 +32,9 @@
             <label class="form-label">Account Type</label>
             <select class="form-select" formControlName="accountTypeId" required>
               <option value="">Select</option>
-              <option *ngFor="let atl of accountTypeList" [ngValue]="atl.key">{{ atl.value }}</option>
+              @for (atl of accountTypeList; track atl) {
+                <option [ngValue]="atl.key">{{ atl.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Enter Account Type...
@@ -37,51 +43,59 @@
         </form>
       </div>
 
-      <div class="row card-strip" *ngIf="cardInfo && cardInfo != null && cardInfo.length != 0">
-        <div class="col-md-4 p-3" *ngFor="let card of cardInfo">
-          <div class="atm-card">
-            <div class="card-top-row">
-              <h5 class="card-title">{{card.bankName}}</h5>
-              <span class="chip">{{card.cardType}}</span>
+      @if (cardInfo && cardInfo != null && cardInfo.length != 0) {
+        <div class="row card-strip">
+          @for (card of cardInfo; track card) {
+            <div class="col-md-4 p-3">
+              <div class="atm-card">
+                <div class="card-top-row">
+                  <h5 class="card-title">{{card.bankName}}</h5>
+                  <span class="chip">{{card.cardType}}</span>
+                </div>
+                <h6 class="card-number">{{card.cardNumber}}</h6>
+                <h6 class="card-meta">CVV: {{card.cvv}}</h6>
+                <div [ngStyle]="{ position: 'relative', top: card.cardType === 'DebitCard' ? '62px' : '43px' }">
+                  @if (card.balanceLimit != null) {
+                    <h6 class="mt-2">{{card.balanceLimit}}</h6>
+                  }
+                  <h6 class="card-holder">{{card.holderName}}</h6>
+                  <h6 class="card-type">{{card.cardType}}</h6>
+                </div>
+              </div>
             </div>
-            <h6 class="card-number">{{card.cardNumber}}</h6>
-            <h6 class="card-meta">CVV: {{card.cvv}}</h6>
-            <div [ngStyle]="{ position: 'relative', top: card.cardType === 'DebitCard' ? '62px' : '43px' }">
-              <h6 class="mt-2" *ngIf="card.balanceLimit != null">{{card.balanceLimit}}</h6>
-              <h6 class="card-holder">{{card.holderName}}</h6>
-              <h6 class="card-type">{{card.cardType}}</h6>
-            </div>
-          </div>
+          }
         </div>
-      </div>
+      }
 
-      <div class="card-panel overview-panel" *ngIf="accountInfo && accountInfo != null">
-        <div class="panel-header">
-          <h3>Account overview</h3>
+      @if (accountInfo && accountInfo != null) {
+        <div class="card-panel overview-panel">
+          <div class="panel-header">
+            <h3>Account overview</h3>
+          </div>
+          <div class="row overview-grid">
+            <div class="col-md-3 overview-item">
+              <span class="overview-label">Bank Name</span>
+              <strong>{{accountInfo.bankName}}</strong>
+            </div>
+            <div class="col-md-3 overview-item">
+              <span class="overview-label">Account Holder Name</span>
+              <strong>{{accountInfo.accountHolderName}}</strong>
+            </div>
+            <div class="col-md-3 overview-item">
+              <span class="overview-label">Account Number</span>
+              <strong>{{accountInfo.accountNumber}}</strong>
+            </div>
+            <div class="col-md-3 overview-item">
+              <span class="overview-label">Account Type</span>
+              <strong>{{accountInfo.accountType}}</strong>
+            </div>
+            <div class="col-md-3 overview-item highlight-item">
+              <span class="overview-label">Balance</span>
+              <strong>{{accountInfo.balance}}</strong>
+            </div>
+          </div>
         </div>
-        <div class="row overview-grid">
-          <div class="col-md-3 overview-item">
-            <span class="overview-label">Bank Name</span>
-            <strong>{{accountInfo.bankName}}</strong>
-          </div>
-          <div class="col-md-3 overview-item">
-            <span class="overview-label">Account Holder Name</span>
-            <strong>{{accountInfo.accountHolderName}}</strong>
-          </div>
-          <div class="col-md-3 overview-item">
-            <span class="overview-label">Account Number</span>
-            <strong>{{accountInfo.accountNumber}}</strong>
-          </div>
-          <div class="col-md-3 overview-item">
-            <span class="overview-label">Account Type</span>
-            <strong>{{accountInfo.accountType}}</strong>
-          </div>
-          <div class="col-md-3 overview-item highlight-item">
-            <span class="overview-label">Balance</span>
-            <strong>{{accountInfo.balance}}</strong>
-          </div>
-        </div>
-      </div>
+      }
 
       <div class='card-panel filter-panel'>
         <div class="panel-header">
@@ -100,28 +114,36 @@
             <label class="form-label">Category</label>
             <select class="form-select" formControlName="category">
               <option value="">Select</option>
-              <option *ngFor="let bank of transactionCategoryList" [ngValue]="bank.value">{{ bank.value }}</option>
+              @for (bank of transactionCategoryList; track bank) {
+                <option [ngValue]="bank.value">{{ bank.value }}</option>
+              }
             </select>
           </div>
           <div class="col-md-3">
             <label class="form-label">Tag</label>
             <select class="form-select" formControlName="transactionTag">
               <option value="">Select</option>
-              <option *ngFor="let bank of transactionTagList" [ngValue]="bank.codeValue1">{{ bank.value }}</option>
+              @for (bank of transactionTagList; track bank) {
+                <option [ngValue]="bank.codeValue1">{{ bank.value }}</option>
+              }
             </select>
           </div>
           <div class="col-md-3">
             <label class="form-label">Sender</label>
             <select class="form-select" formControlName="senderAccountId">
               <option value="">Select</option>
-              <option *ngFor="let bank of senderAccountList" [ngValue]="bank.key">{{ bank.value }}</option>
+              @for (bank of senderAccountList; track bank) {
+                <option [ngValue]="bank.key">{{ bank.value }}</option>
+              }
             </select>
           </div>
           <div class="col-md-3">
             <label class="form-label">Receiver</label>
             <select class="form-select" formControlName="receiverAccountId">
               <option value="">Select</option>
-              <option *ngFor="let bank of receiverAccoountList" [ngValue]="bank.key">{{ bank.value }}</option>
+              @for (bank of receiverAccoountList; track bank) {
+                <option [ngValue]="bank.key">{{ bank.value }}</option>
+              }
             </select>
           </div>
           <div class="col-md-3 filter-action-col">
@@ -135,7 +157,7 @@
           <h3>Transaction history</h3>
         </div>
         <app-data-table [columns]="columns"
-                        [data]="transactionsList">
+          [data]="transactionsList">
         </app-data-table>
       </div>
     </div>

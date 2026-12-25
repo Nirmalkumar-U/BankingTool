@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TableColumn } from '../../core/component/data-table/data-table.component';
@@ -7,9 +7,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { GetWalletTransactionListResponse } from '../../dto/response/get-wallet-transaction-list-response';
 
 @Component({
-  selector: 'app-wallet-transaction-list',
-  templateUrl: './wallet-transaction-list.component.html',
-  styleUrls: ['./wallet-transaction-list.component.css']
+    selector: 'app-wallet-transaction-list',
+    templateUrl: './wallet-transaction-list.component.html',
+    styleUrls: ['./wallet-transaction-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WalletTransactionListComponent {
   columns: TableColumn[] = [

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { isNullOrEmpty } from '../../core/commonFunction/common-function';
@@ -11,9 +11,11 @@ import { CreateRejectBudgetTransactionRequestObject } from '../../dto/request/bu
 import { GetBudgetNotificationListResponse } from '../../dto/response/get-budget-notification-list-response';
 
 @Component({
-  selector: 'app-budget-notification',
-  templateUrl: './budget-notification.component.html',
-  styleUrls: ['./budget-notification.component.css']
+    selector: 'app-budget-notification',
+    templateUrl: './budget-notification.component.html',
+    styleUrls: ['./budget-notification.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetNotificationComponent {
   accountInfo: GetBudgetNotificationListResponse | null = null;

@@ -10,7 +10,9 @@
             <label class="form-label">Account Holder Name</label>
             <select class="form-select" formControlName="customerId" required>
               <option value="">Select</option>
-              <option *ngFor="let cust of customerList" [ngValue]="cust.key">{{ cust.value }}</option>
+              @for (cust of customerList; track cust) {
+                <option [ngValue]="cust.key">{{ cust.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select Account Holder Name...
@@ -20,7 +22,9 @@
             <label class="form-label">Account Type</label>
             <select class="form-select" formControlName="accountTypeId" required>
               <option value="">Select</option>
-              <option *ngFor="let atl of accountTypeList" [ngValue]="atl.key">{{ atl.value }}</option>
+              @for (atl of accountTypeList; track atl) {
+                <option [ngValue]="atl.key">{{ atl.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Enter Account Type...
@@ -30,7 +34,9 @@
             <label class="form-label">Bank</label>
             <select class="form-select" formControlName="bankId" required>
               <option value="">Select</option>
-              <option *ngFor="let bank of bankList" value="{{bank.key}}">{{ bank.value }}</option>
+              @for (bank of bankList; track bank) {
+                <option value="{{bank.key}}">{{ bank.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select Bank...
@@ -40,7 +46,9 @@
             <label class="form-label">Do you want credit card?</label>
             <select class="form-select" formControlName="customerWantCreditCard" [attr.disabled]="isCustAsCC == true ? true : null" required>
               <option value="">Select</option>
-              <option *ngFor="let yn of yesOrNo" [ngValue]="yn.key">{{ yn.value }}</option>
+              @for (yn of yesOrNo; track yn) {
+                <option [ngValue]="yn.key">{{ yn.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select Do you want credit card...
@@ -50,7 +58,9 @@
             <label class="form-label">Do you want this account as primary account?</label>
             <select class="form-select" formControlName="doYouWantToChangeThisAccountToPrimaryAccount" required>
               <option value="">Select</option>
-              <option *ngFor="let yn of yesOrNo" [ngValue]="yn.key">{{ yn.value }}</option>
+              @for (yn of yesOrNo; track yn) {
+                <option [ngValue]="yn.key">{{ yn.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select do you want to change this account to primary account...

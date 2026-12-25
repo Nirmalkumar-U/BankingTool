@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NotificationService } from '../../core/notificationService/notification-service';
 import { MutualFundsService } from '../../core/service/mutual-funds.service';
@@ -27,9 +27,11 @@ interface SchemeInvestmentGroup {
 }
 
 @Component({
-  selector: 'app-investment',
-  templateUrl: './investment.component.html',
-  styleUrls: ['./investment.component.css']
+    selector: 'app-investment',
+    templateUrl: './investment.component.html',
+    styleUrls: ['./investment.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class InvestmentComponent implements OnInit {
   @ViewChild('investModal') investModal!: InvestModalComponent;

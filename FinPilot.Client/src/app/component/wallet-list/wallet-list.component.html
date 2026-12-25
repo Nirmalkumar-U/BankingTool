@@ -15,24 +15,31 @@
               <th scope="col">Action</th>
             </tr>
           </thead>
-          <tbody *ngIf="walletList && walletList != null && walletList.length != 0; else noRecords">
-            <tr *ngFor="let trans of walletList">
-              <td> <a style="cursor: pointer;" class="text-secondary" (click)="getWalletTransactionList(trans.walletId)">{{ trans.walletName }}</a></td>
-              <td>{{ trans.walletNumber }}</td>
-              <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
-              <td>
-                <button class="btn btn-primary" *ngIf="trans.walletStatus == 'InActive'" (click)="changeStatus(trans.walletId)">Active</button>
-                <button class="btn btn-danger" *ngIf="trans.walletStatus == 'Active'" (click)="changeStatus(trans.walletId)">InActive</button>
-              </td>
-            </tr>
-          </tbody>
-          <ng-template #noRecords>
+          @if (walletList && walletList != null && walletList.length != 0) {
+            <tbody>
+              @for (trans of walletList; track trans) {
+                <tr>
+                  <td> <a style="cursor: pointer;" class="text-secondary" (click)="getWalletTransactionList(trans.walletId)">{{ trans.walletName }}</a></td>
+                  <td>{{ trans.walletNumber }}</td>
+                  <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
+                  <td>
+                    @if (trans.walletStatus == 'InActive') {
+                      <button class="btn btn-primary" (click)="changeStatus(trans.walletId)">Active</button>
+                    }
+                    @if (trans.walletStatus == 'Active') {
+                      <button class="btn btn-danger" (click)="changeStatus(trans.walletId)">InActive</button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          } @else {
             <tbody>
               <tr>
                 <td colspan="9" class="text-center">No records found</td>
               </tr>
             </tbody>
-          </ng-template>
+          }
         </table>
       </div>
       <div class='card-body'>
@@ -46,24 +53,31 @@
               <th scope="col">Action</th>
             </tr>
           </thead>
-          <tbody *ngIf="inActiveWalletList && inActiveWalletList != null && inActiveWalletList.length != 0; else inActiveNoRecords">
-            <tr *ngFor="let trans of inActiveWalletList">
-              <td> <a style="cursor: pointer;" class="text-secondary" (click)="getWalletTransactionList(trans.walletId)">{{ trans.walletName }}</a></td>
-              <td>{{ trans.walletNumber }}</td>
-              <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
-              <td>
-                <button class="btn btn-primary" *ngIf="trans.walletStatus == 'InActive'" (click)="changeStatus(trans.walletId)">Active</button>
-                <button class="btn btn-danger" *ngIf="trans.walletStatus == 'Active'" (click)="changeStatus(trans.walletId)">InActive</button>
-              </td>
-            </tr>
-          </tbody>
-          <ng-template #inActiveNoRecords>
+          @if (inActiveWalletList && inActiveWalletList != null && inActiveWalletList.length != 0) {
+            <tbody>
+              @for (trans of inActiveWalletList; track trans) {
+                <tr>
+                  <td> <a style="cursor: pointer;" class="text-secondary" (click)="getWalletTransactionList(trans.walletId)">{{ trans.walletName }}</a></td>
+                  <td>{{ trans.walletNumber }}</td>
+                  <td>{{ trans.balance | number:'1.2-2':'en-US' }}</td>
+                  <td>
+                    @if (trans.walletStatus == 'InActive') {
+                      <button class="btn btn-primary" (click)="changeStatus(trans.walletId)">Active</button>
+                    }
+                    @if (trans.walletStatus == 'Active') {
+                      <button class="btn btn-danger" (click)="changeStatus(trans.walletId)">InActive</button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          } @else {
             <tbody>
               <tr>
                 <td colspan="9" class="text-center">No records found</td>
               </tr>
             </tbody>
-          </ng-template>
+          }
         </table>
       </div>
     </div>

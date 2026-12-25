@@ -38,7 +38,9 @@
             <label for="inputState" class="form-label">State</label>
             <select id="inputState" class="form-select" formControlName="state" required>
               <option value="">Select</option>
-              <option *ngFor="let state of stateDropDownList" value="{{state.key}}">{{ state.value }}</option>
+              @for (state of stateDropDownList; track state) {
+                <option value="{{state.key}}">{{ state.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select State...
@@ -48,7 +50,9 @@
             <label for="inputState" class="form-label">City</label>
             <select id="inputState" class="form-select" formControlName="city" required>
               <option value="">Select</option>
-              <option *ngFor="let city of cityDropDownList" [ngValue]="city.key">{{ city.value }}</option>
+              @for (city of cityDropDownList; track city) {
+                <option [ngValue]="city.key">{{ city.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Enter City...
@@ -58,7 +62,9 @@
             <label for="inputState" class="form-label">Role</label>
             <select id="inputState" class="form-select" formControlName="role" required>
               <option value="">Select</option>
-              <option *ngFor="let role of roleDropDownList" [ngValue]="role.key">{{ role.value }}</option>
+              @for (role of roleDropDownList; track role) {
+                <option [ngValue]="role.key">{{ role.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Enter Role...

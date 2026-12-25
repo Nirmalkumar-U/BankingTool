@@ -18,33 +18,40 @@
               <th scope="col">Action</th>
             </tr>
           </thead>
-          <tbody *ngIf="accountInfo && accountInfo.budgetNotificationList && accountInfo.budgetNotificationList != null && accountInfo.budgetNotificationList.length != 0; else noRecords">
-            <tr *ngFor="let trans of accountInfo.budgetNotificationList">
-              <td>{{ trans.transactionCatagory }}</td>
-              <td>{{ trans.transactionType }}</td>
-              <td>{{ trans.transactionDate | date:'dd-MM-yyyy' }}</td>
-              <td>{{ trans.description }}</td>
-              <td>{{ trans.amount }}</td>
-              <td>{{ trans.notificationStatus }}</td>
-              <td>
-                <button *ngIf="trans.isSelected == true" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop" (click)="selectBudgetAccountFromList(trans.budgetNotificationId)">Selected</button>
-                <button *ngIf="trans.isSelected == false" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#staticBackdrop" (click)="selectBudgetAccountFromList(trans.budgetNotificationId)">Select</button>
-              </td>
-              <td>
-                <div>
-                  <button class="btn btn-primary" (click)="transferBudgetAmount(trans.budgetNotificationId)">Save</button>
-                  <button class="m-1 btn btn-danger" (click)="rejectBudgetAmount(trans.budgetNotificationId)">Reject</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-          <ng-template #noRecords>
+          @if (accountInfo && accountInfo.budgetNotificationList && accountInfo.budgetNotificationList != null && accountInfo.budgetNotificationList.length != 0) {
+            <tbody>
+              @for (trans of accountInfo.budgetNotificationList; track trans) {
+                <tr>
+                  <td>{{ trans.transactionCatagory }}</td>
+                  <td>{{ trans.transactionType }}</td>
+                  <td>{{ trans.transactionDate | date:'dd-MM-yyyy' }}</td>
+                  <td>{{ trans.description }}</td>
+                  <td>{{ trans.amount }}</td>
+                  <td>{{ trans.notificationStatus }}</td>
+                  <td>
+                    @if (trans.isSelected == true) {
+                      <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop" (click)="selectBudgetAccountFromList(trans.budgetNotificationId)">Selected</button>
+                    }
+                    @if (trans.isSelected == false) {
+                      <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#staticBackdrop" (click)="selectBudgetAccountFromList(trans.budgetNotificationId)">Select</button>
+                    }
+                  </td>
+                  <td>
+                    <div>
+                      <button class="btn btn-primary" (click)="transferBudgetAmount(trans.budgetNotificationId)">Save</button>
+                      <button class="m-1 btn btn-danger" (click)="rejectBudgetAmount(trans.budgetNotificationId)">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          } @else {
             <tbody>
               <tr>
                 <td colspan="8" class="text-center">No records found</td>
               </tr>
             </tbody>
-          </ng-template>
+          }
         </table>
       </div>
     </div>
@@ -60,36 +67,42 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="clearBudgetAccountWhenClose()"></button>
       </div>
       <div class="modal-body">
-        <div *ngIf="budgetAccountList && budgetAccountList.length != 0">
-          <form class="was-validated" novalidate [formGroup]="transferAmountForm">
-            <table class="table table-bordered">
-              <thead>
-                <tr>
-                  <th>Budget Account</th>
-                  <th>Budget Amount</th>
-                  <th style="width: 50px;">Action</th>
-                </tr>
-              </thead>
-              <tbody formArrayName="budgetAccount">
-                <tr *ngFor="let budget of budgetAccount.controls; let i = index" [formGroupName]="i">
-                  <td>
-                    <select class="form-select" formControlName="budgetAccountId" required>
-                      <option value="">Select</option>
-                      <option *ngFor="let ta of budgetAccountList" [ngValue]="ta.key">{{ ta.value }}</option>
-                    </select>
-                  </td>
-                  <td>
-                    <input type="number" class="form-control" formControlName="budgetAmount" required />
-                  </td>
-                  <td>
-                    <button type="button" class="btn btn-danger btn-sm" (click)="removeBudgetAccount(i)">X</button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <button type="button" class="btn btn-secondary btn-sm" (click)="addBudgetAccount()">Add Row</button>
-          </form>
-        </div>
+        @if (budgetAccountList && budgetAccountList.length != 0) {
+          <div>
+            <form class="was-validated" novalidate [formGroup]="transferAmountForm">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Budget Account</th>
+                    <th>Budget Amount</th>
+                    <th style="width: 50px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="budgetAccount">
+                  @for (budget of budgetAccount.controls; track budget; let i = $index) {
+                    <tr [formGroupName]="i">
+                      <td>
+                        <select class="form-select" formControlName="budgetAccountId" required>
+                          <option value="">Select</option>
+                          @for (ta of budgetAccountList; track ta) {
+                            <option [ngValue]="ta.key">{{ ta.value }}</option>
+                          }
+                        </select>
+                      </td>
+                      <td>
+                        <input type="number" class="form-control" formControlName="budgetAmount" required />
+                      </td>
+                      <td>
+                        <button type="button" class="btn btn-danger btn-sm" (click)="removeBudgetAccount(i)">X</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              <button type="button" class="btn btn-secondary btn-sm" (click)="addBudgetAccount()">Add Row</button>
+            </form>
+          </div>
+        }
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="clearBudgetAccountWhenClose()">Clear</button>

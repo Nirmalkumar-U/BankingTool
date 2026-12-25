@@ -3,32 +3,40 @@
     <div class='card'>
       <div class='card-header'>
         <h1>Deposit Amount in Wallet <span style="float: inline-end;" class=""> From Account: <input class="form-check-input"
-       type="checkbox"
-       id="toggleSwitch"
-       [(ngModel)]="isFromAccount"
-       (ngModelChange)="isFromAccountChange()"> </span></h1>
+          type="checkbox"
+          id="toggleSwitch"
+          [(ngModel)]="isFromAccount"
+        (ngModelChange)="isFromAccountChange()"> </span></h1>
       </div>
       <div class='card-body'>
         <form class="row g-3 was-validated" novalidate [formGroup]="depositAmountForm" (ngSubmit)="depositAmount()">
-          <div *ngIf="isFromAccount" class="col-md-3">
-            <label class="form-label">Bank Account</label>
-            <select class="form-select" formControlName="bankAccountId" required>
-              <option value="">Select</option>
-              <option *ngFor="let fa of bankAccountList" [ngValue]="fa.key">{{ fa.value }}</option>
-            </select>
-            <div class="invalid-feedback">
-              Please Select Bank Account...
+          @if (isFromAccount) {
+            <div class="col-md-3">
+              <label class="form-label">Bank Account</label>
+              <select class="form-select" formControlName="bankAccountId" required>
+                <option value="">Select</option>
+                @for (fa of bankAccountList; track fa) {
+                  <option [ngValue]="fa.key">{{ fa.value }}</option>
+                }
+              </select>
+              <div class="invalid-feedback">
+                Please Select Bank Account...
+              </div>
             </div>
-          </div>
-          <div *ngIf="isFromAccount" class="col-md-1">
-            <label class="form-label">Balance</label>
-            <h6>{{balance}}</h6>
-          </div>
+          }
+          @if (isFromAccount) {
+            <div class="col-md-1">
+              <label class="form-label">Balance</label>
+              <h6>{{balance}}</h6>
+            </div>
+          }
           <div class="col-md-3">
             <label class="form-label">Account</label>
             <select class="form-select" formControlName="accountId" required>
               <option value="">Select</option>
-              <option *ngFor="let fa of accountList" [ngValue]="fa.key">{{ fa.value }}</option>
+              @for (fa of accountList; track fa) {
+                <option [ngValue]="fa.key">{{ fa.value }}</option>
+              }
             </select>
             <div class="invalid-feedback">
               Please Select Account...
@@ -55,35 +63,41 @@
           <div class="col-12">
             <button type="submit" [attr.disabled]="isSubmitted == true ? true : null" class="btn btn-primary">Deposit Amount</button>
           </div>
-          <div class="col-md-12" *ngIf="budgetAccountList && budgetAccountList.length != 0">
-            <label class="form-label">Budget Allocation (Optional)</label>
-            <table class="table table-bordered">
-              <thead>
-                <tr>
-                  <th>Budget Account</th>
-                  <th>Budget Amount</th>
-                  <th style="width: 50px;">Action</th>
-                </tr>
-              </thead>
-              <tbody formArrayName="budgetAccount">
-                <tr *ngFor="let budget of budgetAccount.controls; let i = index" [formGroupName]="i">
-                  <td>
-                    <select class="form-select" formControlName="budgetAccountId" required>
-                      <option value="">Select</option>
-                      <option *ngFor="let ta of budgetAccountList" [ngValue]="ta.key">{{ ta.value }}</option>
-                    </select>
-                  </td>
-                  <td>
-                    <input type="number" class="form-control" formControlName="budgetAmount" required />
-                  </td>
-                  <td>
-                    <button type="button" class="btn btn-danger btn-sm" (click)="removeBudgetAccount(i)">X</button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <button type="button" class="btn btn-secondary btn-sm" (click)="addBudgetAccount()">Add Row</button>
-          </div>
+          @if (budgetAccountList && budgetAccountList.length != 0) {
+            <div class="col-md-12">
+              <label class="form-label">Budget Allocation (Optional)</label>
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Budget Account</th>
+                    <th>Budget Amount</th>
+                    <th style="width: 50px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="budgetAccount">
+                  @for (budget of budgetAccount.controls; track budget; let i = $index) {
+                    <tr [formGroupName]="i">
+                      <td>
+                        <select class="form-select" formControlName="budgetAccountId" required>
+                          <option value="">Select</option>
+                          @for (ta of budgetAccountList; track ta) {
+                            <option [ngValue]="ta.key">{{ ta.value }}</option>
+                          }
+                        </select>
+                      </td>
+                      <td>
+                        <input type="number" class="form-control" formControlName="budgetAmount" required />
+                      </td>
+                      <td>
+                        <button type="button" class="btn btn-danger btn-sm" (click)="removeBudgetAccount(i)">X</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              <button type="button" class="btn btn-secondary btn-sm" (click)="addBudgetAccount()">Add Row</button>
+            </div>
+          }
         </form>
       </div>
     </div>

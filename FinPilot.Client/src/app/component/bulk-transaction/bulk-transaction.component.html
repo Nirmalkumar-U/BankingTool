@@ -19,162 +19,207 @@
             </div>
             <div class="mb-3">
               <label for="excelFileInput" class="form-label">Select Excel File</label>
-              <input type="file" class="form-control" id="excelFileInput" accept=".xlsx,.xls"
+              <input type="file" class="form-control" id="excelFileInput" accept=".xlsx"
                 (change)="onExcelFileSelected($event)" [disabled]="isExcelImporting"
                 aria-label="Upload Excel file for bulk transactions">
-              <small class="form-text text-muted">Expected format: .xlsx or .xls with Transaction and Budget sheets</small>
-            </div>
-          </div>
-        </div>
-
-        <div *ngIf="isExcelImporting" class="text-center mb-3">
-          <div class="spinner-border" role="status" aria-label="Importing Excel file">
-            <span class="visually-hidden">Importing...</span>
-          </div>
-          <p class="mt-2">Processing Excel file...</p>
-        </div>
-
-        <form class='was-validated' novalidate [formGroup]='bulkTransactionForm' (ngSubmit)='submitTransactions()'>
-          <div class='col-md-12 panel-block'>
-            <div class='bulk-page-toolbar'>
-              <div class='bulk-summary'>
-                <span class='bulk-summary-label'>Transactions</span>
-                <strong>{{ transactions.length }}</strong>
+                <small class="form-text text-muted">Expected format: .xlsx with a Transactions sheet and optional Budget sheet (maximum 10 MB)</small>
               </div>
-              <button type='button' class='btn btn-primary btn-sm' (click)='addTransaction()' aria-label='Add new transaction'>
-                + Add Transaction
-              </button>
-            </div>
-
-            <div class='bulk-table-wrapper'>
-              <table class='table table-bordered bulk-data-table'>
-                <thead>
-                  <tr>
-                    <th class='transaction-no-column'>#</th>
-                    <th style='width: 120px;'>Category</th>
-                    <th style='width: 150px;'>From Account</th>
-                    <th style='width: 150px;'>To Account</th>
-                    <th style='width: 100px;'>Amount</th>
-                    <th style='width: 150px;'>Description</th>
-                    <th style='width: 130px;'>Date</th>
-                    <th style='width: 120px;'>Tag</th>
-                    <th style='width: 60px;'>Action</th>
-                  </tr>
-                </thead>
-                <tbody formArrayName='transactions'>
-                  <tr *ngFor='let transaction of transactions.controls; let i = index' [formGroupName]='i' class='bulk-row'>
-                    <td class='transaction-no-cell'>
-                      <span class='transaction-chip'>T{{ i + 1 }}</span>
-                    </td>
-                    <td>
-                      <select class="form-select" formControlName="transactionCategory" required aria-label="Select transaction category">
-                        <option value="">Select</option>
-                        <option *ngFor="let account of transactionCatagoryList" [ngValue]="account.value">{{ account.value }}</option>
-                      </select>
-                      <div class="invalid-feedback" *ngIf="transaction.get('transactionCategory')?.invalid">Required</div>
-                    </td>
-                    <td>
-                      <select class="form-select" formControlName="fromAccountId" aria-label="Select from account">
-                        <option value="">Select</option>
-                        <option *ngFor="let account of fromList" [ngValue]="account.key">{{ account.value }}</option>
-                      </select>
-                      <div class="invalid-feedback" *ngIf="transaction.get('fromAccountId')?.invalid">Required</div>
-                    </td>
-                    <td>
-                      <select class="form-select" formControlName="toAccountId" aria-label="Select to account">
-                        <option value="">Select</option>
-                        <option *ngFor="let account of toList" [ngValue]="account.key">{{ account.value }}</option>
-                      </select>
-                      <div class="invalid-feedback" *ngIf="transaction.get('toAccountId')?.invalid">Required</div>
-                    </td>
-                    <td>
-                      <input type="number" class="form-control" formControlName="amount" placeholder="0.00" min="0.01" step="0.01" required aria-label="Transaction amount">
-                      <div class="invalid-feedback" *ngIf="transaction.get('amount')?.invalid">Required & > 0</div>
-                    </td>
-                    <td>
-                      <input type="text" class="form-control" formControlName="description" required aria-label="Transaction description">
-                      <div class="invalid-feedback" *ngIf="transaction.get('description')?.invalid">Required</div>
-                    </td>
-                    <td>
-                      <input type="date" class="form-control" formControlName="transactionDate" required aria-label="Transaction date">
-                      <div class="invalid-feedback" *ngIf="transaction.get('transactionDate')?.invalid">Required</div>
-                    </td>
-                    <td>
-                      <select class="form-select" formControlName="transactionTag" required aria-label="Select transaction tag">
-                        <option value="">Select</option>
-                        <option *ngFor="let account of transactionTagList" [ngValue]="account.value">{{ account.value }}</option>
-                      </select>
-                      <div class="invalid-feedback" *ngIf="transaction.get('transactionTag')?.invalid">Required</div>
-                    </td>
-                    <td>
-                      <button *ngIf="transactions.length > 1" type="button" class="btn btn-danger btn-sm" (click)="removeTransaction(i)" aria-label="Remove transaction">X</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
             </div>
           </div>
 
-          <div class='col-md-12 panel-block budget-panel'>
-            <div class='section-title-row'>
-              <label class='form-label'>Budget Entries</label>
-              <span class='section-meta'>{{ transactions.length }} transactions</span>
+          @if (isExcelImporting) {
+            <div class="text-center mb-3">
+              <div class="spinner-border" role="status" aria-label="Importing Excel file">
+                <span class="visually-hidden">Importing...</span>
+              </div>
+              <p class="mt-2">Processing Excel file...</p>
             </div>
+          }
 
-            <div class='budget-list-wrapper'>
-              <div class='budget-transaction-card' *ngFor='let transaction of transactions.controls; let i = index'>
-                <div class='budget-card-header'>
-                  <strong>Transaction {{ i + 1 }}</strong>
+          <form class='was-validated' novalidate [formGroup]='bulkTransactionForm' (ngSubmit)='submitTransactions()'>
+            <div class='col-md-12 panel-block'>
+              <div class='bulk-page-toolbar'>
+                <div class='bulk-summary'>
+                  <span class='bulk-summary-label'>Transactions</span>
+                  <strong>{{ transactions.length }}</strong>
                 </div>
-
-                <div class='table-responsive budget-table-shell'>
-                  <table class='table table-bordered table-sm budget-table'>
-                    <thead>
-                      <tr>
-                        <th>Budget Account</th>
-                        <th style='width: 150px;'>Budget Amount</th>
-                        <th style='width: 60px;'>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                  <tr *ngFor="let entry of getBudgetEntries(i).controls; let j = index" [formGroup]="$any(entry)">
-                        <td>
-                      <select class="form-select" formControlName="budgetAccountId" required aria-label="Select budget account">
-                        <option value="">Select</option>
-                        <option *ngFor="let budget of budgetAccountsList" [ngValue]="budget.key">{{ budget.value }}</option>
-                          </select>
-                      <div class="invalid-feedback" *ngIf="$any(entry).get('budgetAccountId')?.invalid">Required</div>
-                        </td>
-                        <td>
-                      <input type="number" class="form-control" formControlName="budgetAmount" placeholder="0.00" min="0.01" step="0.01" required aria-label="Budget amount">
-                      <div class="invalid-feedback" *ngIf="$any(entry).get('budgetAmount')?.invalid">Required & > 0</div>
-                        </td>
-                        <td>
-                      <button *ngIf="j > 0" type="button" class="btn btn-danger btn-sm" (click)="removeBudgetEntry(i, j)" aria-label="Remove budget entry">X</button>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <button type='button' class='btn btn-outline-secondary btn-sm add-budget-btn' (click)='addBudgetEntry(i)' aria-label='Add budget entry'>
-                  + Add Budget Entry
+                <button type='button' class='btn btn-primary btn-sm' (click)='addTransaction()' aria-label='Add new transaction'>
+                  + Add Transaction
                 </button>
               </div>
-            </div>
-          </div>
 
-          <div class="col-12 action-row">
-            <button type="submit" [attr.disabled]="isSubmitted == true ? true : null" class="btn btn-primary" [disabled]="!isFormValid() || isLoading">
-              <span *ngIf="!isLoading">Submit Transactions</span>
-              <span *ngIf="isLoading">
-                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                Submitting...
-              </span>
-            </button>
-          </div>
-        </form>
+              <div class='bulk-table-wrapper'>
+                <table class='table table-bordered bulk-data-table'>
+                  <thead>
+                    <tr>
+                      <th class='transaction-no-column'>#</th>
+                      <th style='width: 120px;'>Category</th>
+                      <th style='width: 150px;'>From Account</th>
+                      <th style='width: 150px;'>To Account</th>
+                      <th style='width: 100px;'>Amount</th>
+                      <th style='width: 150px;'>Description</th>
+                      <th style='width: 130px;'>Date</th>
+                      <th style='width: 120px;'>Tag</th>
+                      <th style='width: 60px;'>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody formArrayName='transactions'>
+                    @for (transaction of transactions.controls; track transaction; let i = $index) {
+                      <tr [formGroupName]='i' class='bulk-row'>
+                        <td class='transaction-no-cell'>
+                          <span class='transaction-chip'>T{{ i + 1 }}</span>
+                        </td>
+                        <td>
+                          <select class="form-select" formControlName="transactionCategory" required aria-label="Select transaction category">
+                            <option value="">Select</option>
+                            @for (account of transactionCatagoryList; track account) {
+                              <option [ngValue]="account.value">{{ account.value }}</option>
+                            }
+                          </select>
+                          @if (transaction.get('transactionCategory')?.invalid) {
+                            <div class="invalid-feedback">Required</div>
+                          }
+                        </td>
+                        <td>
+                          <select class="form-select" formControlName="fromAccountId" aria-label="Select from account">
+                            <option value="">Select</option>
+                            @for (account of fromList; track account) {
+                              <option [ngValue]="account.key">{{ account.value }}</option>
+                            }
+                          </select>
+                          @if (transaction.get('fromAccountId')?.invalid) {
+                            <div class="invalid-feedback">Required</div>
+                          }
+                        </td>
+                        <td>
+                          <select class="form-select" formControlName="toAccountId" aria-label="Select to account">
+                            <option value="">Select</option>
+                            @for (account of toList; track account) {
+                              <option [ngValue]="account.key">{{ account.value }}</option>
+                            }
+                          </select>
+                          @if (transaction.get('toAccountId')?.invalid) {
+                            <div class="invalid-feedback">Required</div>
+                          }
+                        </td>
+                        <td>
+                          <input type="number" class="form-control" formControlName="amount" placeholder="0.00" min="0.01" step="0.01" required aria-label="Transaction amount">
+                          @if (transaction.get('amount')?.invalid) {
+                            <div class="invalid-feedback">Required & > 0</div>
+                          }
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" formControlName="description" required aria-label="Transaction description">
+                          @if (transaction.get('description')?.invalid) {
+                            <div class="invalid-feedback">Required</div>
+                          }
+                        </td>
+                        <td>
+                          <input type="date" class="form-control" formControlName="transactionDate" required aria-label="Transaction date">
+                          @if (transaction.get('transactionDate')?.invalid) {
+                            <div class="invalid-feedback">Required</div>
+                          }
+                        </td>
+                        <td>
+                          <select class="form-select" formControlName="transactionTag" required aria-label="Select transaction tag">
+                            <option value="">Select</option>
+                            @for (account of transactionTagList; track account) {
+                              <option [ngValue]="account.value">{{ account.value }}</option>
+                            }
+                          </select>
+                          @if (transaction.get('transactionTag')?.invalid) {
+                            <div class="invalid-feedback">Required</div>
+                          }
+                        </td>
+                        <td>
+                          @if (transactions.length > 1) {
+                            <button type="button" class="btn btn-danger btn-sm" (click)="removeTransaction(i)" aria-label="Remove transaction">X</button>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class='col-md-12 panel-block budget-panel'>
+              <div class='section-title-row'>
+                <label class='form-label'>Budget Entries</label>
+                <span class='section-meta'>{{ transactions.length }} transactions</span>
+              </div>
+
+              <div class='budget-list-wrapper'>
+                @for (transaction of transactions.controls; track transaction; let i = $index) {
+                  <div class='budget-transaction-card'>
+                    <div class='budget-card-header'>
+                      <strong>Transaction {{ i + 1 }}</strong>
+                    </div>
+                    <div class='table-responsive budget-table-shell'>
+                      <table class='table table-bordered table-sm budget-table'>
+                        <thead>
+                          <tr>
+                            <th>Budget Account</th>
+                            <th style='width: 150px;'>Budget Amount</th>
+                            <th style='width: 60px;'>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @if (getBudgetEntries(i).length === 0) {
+                            <tr>
+                              <td colspan="3" class="text-center text-muted py-3">No budget attached</td>
+                            </tr>
+                          }
+                          @for (entry of getBudgetEntries(i).controls; track entry; let j = $index) {
+                            <tr [formGroup]="$any(entry)">
+                              <td>
+                                <select class="form-select" formControlName="budgetAccountId" required aria-label="Select budget account">
+                                  <option value="">Select</option>
+                                  @for (budget of budgetAccountsList; track budget) {
+                                    <option [ngValue]="budget.key">{{ budget.value }}</option>
+                                  }
+                                </select>
+                                @if ($any(entry).get('budgetAccountId')?.invalid) {
+                                  <div class="invalid-feedback">Required</div>
+                                }
+                              </td>
+                              <td>
+                                <input type="number" class="form-control" formControlName="budgetAmount" placeholder="0.00" min="0.01" step="0.01" required aria-label="Budget amount">
+                                @if ($any(entry).get('budgetAmount')?.invalid) {
+                                  <div class="invalid-feedback">Required & > 0</div>
+                                }
+                              </td>
+                              <td>
+                                <button type="button" class="btn btn-danger btn-sm" (click)="removeBudgetEntry(i, j)" aria-label="Remove budget entry">X</button>
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                    <button type='button' class='btn btn-outline-secondary btn-sm add-budget-btn' (click)='addBudgetEntry(i)' [disabled]="!canAddBudgetEntry(i)" aria-label='Add budget entry'>
+                      + Add Budget Entry
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-12 action-row">
+              <button type="submit" [attr.disabled]="isSubmitted == true ? true : null" class="btn btn-primary" [disabled]="!isFormValid() || isLoading">
+                @if (!isLoading) {
+                  <span>Submit Transactions</span>
+                }
+                @if (isLoading) {
+                  <span>
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Submitting...
+                  </span>
+                }
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
-</div>

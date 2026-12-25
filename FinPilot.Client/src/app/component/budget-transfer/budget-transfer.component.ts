@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { isNullOrEmpty } from '../../core/commonFunction/common-function';
@@ -10,9 +10,11 @@ import { CreateGetToBudgetDropdownListAndBalanceOfBudgetAccountRequestObject } f
 import { CreateSaveBudgetTransactionRequestObject } from '../../dto/request/budget/save-budget-transaction-request';
 
 @Component({
-  selector: 'app-budget-transfer',
-  templateUrl: './budget-transfer.component.html',
-  styleUrls: ['./budget-transfer.component.css']
+    selector: 'app-budget-transfer',
+    templateUrl: './budget-transfer.component.html',
+    styleUrls: ['./budget-transfer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetTransferComponent {
   transferAmountForm: FormGroup;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CreditCardService } from '../../core/service/credit-card.service';
 import { LoaderService } from '../../core/service/loader.service';
 import { NotificationService } from '../../core/notificationService/notification-service';
@@ -7,9 +7,11 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CreditCardResponseListObject } from '../../dto/response/credit-card/credit-card-response';
 
 @Component({
-  selector: 'app-credit-card-management',
-  templateUrl: './credit-card-management.component.html',
-  styleUrls: ['./credit-card-management.component.css']
+    selector: 'app-credit-card-management',
+    templateUrl: './credit-card-management.component.html',
+    styleUrls: ['./credit-card-management.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreditCardManagementComponent implements OnInit {
   creditCards: any[] = [];

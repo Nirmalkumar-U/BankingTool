@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net8.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<RootNamespace>FinFlow.Service</RootNamespace>
 		<AssemblyName>FinFlow.Service</AssemblyName>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -10,9 +10,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="MailKit" Version="4.18.2" />
-		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.3.0" />
+		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.19.2" />
 		<PackageReference Include="MimeKit" Version="4.18.2" />
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.3.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.2" />
 	</ItemGroup>
 
 	<ItemGroup>

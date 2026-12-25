@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { formatDateForInput, isNullOrEmpty } from '../../core/commonFunction/common-function';
@@ -10,9 +10,11 @@ import { CreateCashWithdrawRequestObject } from '../../dto/request/bank-account/
 import { GetAccountBalanceRequestObject } from '../../dto/request/bank-account/get-account-balance-request';
 
 @Component({
-  selector: 'app-cash-withdraw',
-  templateUrl: './cash-withdraw.component.html',
-  styleUrls: ['./cash-withdraw.component.css']
+    selector: 'app-cash-withdraw',
+    templateUrl: './cash-withdraw.component.html',
+    styleUrls: ['./cash-withdraw.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CashWithdrawComponent {
   cashWithdrawForm: FormGroup;

@@ -65,94 +65,104 @@
 
   </div>
 
-  <div class="account-list-section" *ngIf="accountList.length > 0; else emptyState">
-    <div class="account-toolbar">
-      <div class="account-filters" role="tablist" aria-label="Account types">
-        <button type="button" class="filter-chip" *ngFor="let filter of accountFilters"
-          [class.active]="activeFilter === filter" (click)="setFilter(filter)">
-          {{ filter === 'All' ? 'All Accounts' : filter }}
-          <span class="filter-count">{{ getFilterCount(filter) }}</span>
-        </button>
+  @if (accountList.length > 0) {
+    <div class="account-list-section">
+      <div class="account-toolbar">
+        <div class="account-filters" role="tablist" aria-label="Account types">
+          @for (filter of accountFilters; track filter) {
+            <button type="button" class="filter-chip"
+              [class.active]="activeFilter === filter" (click)="setFilter(filter)">
+              {{ filter === 'All' ? 'All Accounts' : filter }}
+              <span class="filter-count">{{ getFilterCount(filter) }}</span>
+            </button>
+          }
+        </div>
+        <div class="account-search">
+          <i class="bi bi-search"></i>
+          <input type="search" class="form-control" [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()" placeholder="Search bank, account or type">
+          </div>
+        </div>
+        <div class="account-table-wrap">
+          <table class="account-table">
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Type</th>
+                <th>Reference</th>
+                <th class="text-end">Balance</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (acc of pagedAccounts; track acc) {
+                <tr>
+                  <td data-label="Account">
+                    <div class="account-name-cell">
+                      <span class="account-icon" [class.credit]="isCreditCard(acc.accountType)">
+                        <i class="bi" [ngClass]="getAccountIcon(acc.accountType)"></i>
+                      </span>
+                      <span>
+                        <strong>{{ acc.bankName }}</strong>
+                        <small>{{ getAmountLabel(acc.accountType) }}</small>
+                      </span>
+                    </div>
+                  </td>
+                  <td data-label="Type"><span class="account-type-badge">{{ acc.accountType }}</span></td>
+                  <td data-label="Reference">
+                    <span class="reference-number">
+                      {{ isCreditCard(acc.accountType) ? getCardNumber(acc.accountNumber) : acc.accountNumber }}
+                    </span>
+                  </td>
+                  <td data-label="Balance" class="text-end">
+                    <strong class="table-balance">{{ showBalances ? (acc.balance | currency) : '******' }}</strong>
+                  </td>
+                  <td data-label="Action" class="text-end">
+                    <div class="table-actions">
+                      <button class="btn btn-sm btn-outline-primary" (click)="redirectTransactionList(acc.accountType, acc.accountId)">
+                        {{ getAccountAction(acc.accountType) }}
+                      </button>
+                      @if (acc.accountType == 'Saving Account') {
+                        <button (click)="redirectTransferAmount()" class="btn btn-sm btn-primary">
+                          Transfer
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+              @if (filteredAccounts.length === 0) {
+                <tr>
+                  <td colspan="5" class="no-results">No accounts match your search.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (totalPages > 1) {
+          <div class="account-pagination">
+            <span>Showing {{ pagedAccounts.length }} of {{ filteredAccounts.length }} accounts</span>
+            <nav aria-label="Account pages">
+              <button type="button" class="page-button" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+              @for (page of getPageNumbers(); track page) {
+                <button type="button" class="page-button"
+                [class.active]="page === currentPage" (click)="changePage(page)">{{ page }}</button>
+              }
+              <button type="button" class="page-button" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </nav>
+          </div>
+        }
       </div>
-
-      <div class="account-search">
-        <i class="bi bi-search"></i>
-        <input type="search" class="form-control" [(ngModel)]="searchText"
-          (ngModelChange)="onSearchChange()" placeholder="Search bank, account or type">
+    } @else {
+      <div class="empty-state text-center py-5">
+        <i class="bi bi-wallet2 display-5 text-primary mb-3"></i>
+        <h4 class="mb-2">No accounts available</h4>
+        <p class="text-muted mb-0">Your account dashboard is empty right now.</p>
       </div>
-    </div>
+    }
 
-    <div class="account-table-wrap">
-      <table class="account-table">
-        <thead>
-          <tr>
-            <th>Account</th>
-            <th>Type</th>
-            <th>Reference</th>
-            <th class="text-end">Balance</th>
-            <th class="text-end">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let acc of pagedAccounts">
-            <td data-label="Account">
-              <div class="account-name-cell">
-                <span class="account-icon" [class.credit]="isCreditCard(acc.accountType)">
-                  <i class="bi" [ngClass]="getAccountIcon(acc.accountType)"></i>
-                </span>
-                <span>
-                  <strong>{{ acc.bankName }}</strong>
-                  <small>{{ getAmountLabel(acc.accountType) }}</small>
-                </span>
-              </div>
-            </td>
-            <td data-label="Type"><span class="account-type-badge">{{ acc.accountType }}</span></td>
-            <td data-label="Reference">
-              <span class="reference-number">
-                {{ isCreditCard(acc.accountType) ? getCardNumber(acc.accountNumber) : acc.accountNumber }}
-              </span>
-            </td>
-            <td data-label="Balance" class="text-end">
-              <strong class="table-balance">{{ showBalances ? (acc.balance | currency) : '******' }}</strong>
-            </td>
-            <td data-label="Action" class="text-end">
-              <div class="table-actions">
-                <button class="btn btn-sm btn-outline-primary" (click)="redirectTransactionList(acc.accountType, acc.accountId)">
-                  {{ getAccountAction(acc.accountType) }}
-                </button>
-                <button *ngIf="acc.accountType == 'Saving Account'" (click)="redirectTransferAmount()" class="btn btn-sm btn-primary">
-                  Transfer
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr *ngIf="filteredAccounts.length === 0">
-            <td colspan="5" class="no-results">No accounts match your search.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="account-pagination" *ngIf="totalPages > 1">
-      <span>Showing {{ pagedAccounts.length }} of {{ filteredAccounts.length }} accounts</span>
-      <nav aria-label="Account pages">
-        <button type="button" class="page-button" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
-          <i class="bi bi-chevron-left"></i>
-        </button>
-        <button type="button" class="page-button" *ngFor="let page of getPageNumbers()"
-          [class.active]="page === currentPage" (click)="changePage(page)">{{ page }}</button>
-        <button type="button" class="page-button" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
-          <i class="bi bi-chevron-right"></i>
-        </button>
-      </nav>
-    </div>
   </div>
-
-  <ng-template #emptyState>
-    <div class="empty-state text-center py-5">
-      <i class="bi bi-wallet2 display-5 text-primary mb-3"></i>
-      <h4 class="mb-2">No accounts available</h4>
-      <p class="text-muted mb-0">Your account dashboard is empty right now.</p>
-    </div>
-  </ng-template>
-</div>

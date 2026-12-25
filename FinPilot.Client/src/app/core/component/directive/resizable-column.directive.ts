@@ -1,7 +1,8 @@
 import { Directive, ElementRef, HostListener, Renderer2, AfterViewInit } from '@angular/core';
 
 @Directive({
-  selector: '[appResizableColumn]'
+    selector: '[appResizableColumn]',
+    standalone: false
 })
 export class ResizableColumnDirective implements AfterViewInit {
   private resizer!: HTMLElement;

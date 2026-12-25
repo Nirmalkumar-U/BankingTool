@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { CalendarEventDto } from '../../../dto/request/calender/calendar-event-dto';
 
 @Component({
-  selector: 'app-add-event-modal',
-  templateUrl: './add-event-modal.component.html',
-  styleUrls: ['./add-event-modal.component.css']
+    selector: 'app-add-event-modal',
+    templateUrl: './add-event-modal.component.html',
+    styleUrls: ['./add-event-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AddEventModalComponent {
   now = new Date();

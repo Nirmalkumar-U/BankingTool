@@ -6,64 +6,66 @@
     </button>
   </div>
 
-  <div *ngIf="budgetPlannerList.length === 0" class="empty-state">
-    <p>No budget planners found. Create your first budget plan to get started.</p>
-    <button class="btn btn-primary" (click)="createNewPlan()">
-      Create First Plan
-    </button>
-  </div>
-
-  <div *ngIf="budgetPlannerList.length > 0" class="budget-planner-grid">
-    <div *ngFor="let planner of budgetPlannerList" class="planner-card">
-      <div class="card-header">
-        <h3>{{ planner.planName }}</h3>
-        <div class="card-actions">
-          <button class="btn-icon" title="Edit" (click)="editPlan(planner.budgetPlannerId)">
-            <i class="fa fa-edit"></i>
-          </button>
-          <button class="btn-icon" title="Delete" (click)="deletePlan(planner.budgetPlannerId)">
-            <i class="fa fa-trash"></i>
-          </button>
-        </div>
-      </div>
-
-      <div class="card-body">
-        <p class="description">{{ planner.description }}</p>
-
-        <div class="budget-info">
-          <div class="info-row">
-            <label>Total Budget:</label>
-            <span class="amount">{{ planner.totalBudget | currency }}</span>
-          </div>
-          <div class="info-row">
-            <label>Allocated Amount:</label>
-            <span class="amount">{{ planner.allocatedAmount | currency }}</span>
-          </div>
-          <div class="info-row">
-            <label>Remaining:</label>
-            <span class="amount" [class.negative]="getRemainingBudget(planner) < 0">
-              {{ getRemainingBudget(planner) | currency }}
-            </span>
-          </div>
-          <div class="info-row">
-            <label>Budget Items:</label>
-            <span>{{ planner.totalItems }}</span>
-          </div>
-        </div>
-
-        <div class="progress-container">
-          <div class="progress-bar">
-            <div class="progress-fill" [style.width.%]="getPercentageAllocated(planner)"></div>
-          </div>
-          <p class="progress-text">{{ getPercentageAllocated(planner) | number: '1.0-0' }}% Allocated</p>
-        </div>
-      </div>
-
-      <div class="card-footer">
-        <button class="btn btn-secondary" (click)="viewDetails(planner.budgetPlannerId)">
-          <i class="fa fa-eye"></i> View Details
-        </button>
-      </div>
+  @if (budgetPlannerList.length === 0) {
+    <div class="empty-state">
+      <p>No budget planners found. Create your first budget plan to get started.</p>
+      <button class="btn btn-primary" (click)="createNewPlan()">
+        Create First Plan
+      </button>
     </div>
-  </div>
+  }
+
+  @if (budgetPlannerList.length > 0) {
+    <div class="budget-planner-grid">
+      @for (planner of budgetPlannerList; track planner) {
+        <div class="planner-card">
+          <div class="card-header">
+            <h3>{{ planner.planName }}</h3>
+            <div class="card-actions">
+              <button class="btn-icon" title="Edit" (click)="editPlan(planner.budgetPlannerId)">
+                <i class="fa fa-edit"></i>
+              </button>
+              <button class="btn-icon" title="Delete" (click)="deletePlan(planner.budgetPlannerId)">
+                <i class="fa fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="description">{{ planner.description }}</p>
+            <div class="budget-info">
+              <div class="info-row">
+                <label>Total Budget:</label>
+                <span class="amount">{{ planner.totalBudget | currency }}</span>
+              </div>
+              <div class="info-row">
+                <label>Allocated Amount:</label>
+                <span class="amount">{{ planner.allocatedAmount | currency }}</span>
+              </div>
+              <div class="info-row">
+                <label>Remaining:</label>
+                <span class="amount" [class.negative]="getRemainingBudget(planner) < 0">
+                  {{ getRemainingBudget(planner) | currency }}
+                </span>
+              </div>
+              <div class="info-row">
+                <label>Budget Items:</label>
+                <span>{{ planner.totalItems }}</span>
+              </div>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="getPercentageAllocated(planner)"></div>
+              </div>
+              <p class="progress-text">{{ getPercentageAllocated(planner) | number: '1.0-0' }}% Allocated</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-secondary" (click)="viewDetails(planner.budgetPlannerId)">
+              <i class="fa fa-eye"></i> View Details
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
 </div>

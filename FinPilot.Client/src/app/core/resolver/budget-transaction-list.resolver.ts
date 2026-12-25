@@ -1,7 +1,5 @@
 import { Injectable } from '@angular/core';
-import {
-  ActivatedRouteSnapshot, Resolve
-} from '@angular/router';
+import { ActivatedRouteSnapshot } from '@angular/router';
 import { catchError, Observable, of } from 'rxjs';
 import { CreateGetBudgetTransactionListRequestObject } from '../../dto/request/budget/get-budget-transaction-list-request';
 import { BudgetService } from '../service/budget.service';
@@ -9,7 +7,7 @@ import { BudgetService } from '../service/budget.service';
 @Injectable({
   providedIn: 'root'
 })
-export class BudgetTransactionListResolver implements Resolve<boolean> {
+export class BudgetTransactionListResolver  {
   constructor(private budgetService: BudgetService) { }
 
   resolve(route: ActivatedRouteSnapshot): Observable<boolean> {

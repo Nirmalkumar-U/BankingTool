@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from "@angular/core";
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { debounceTime, Subject } from "rxjs";
 import { NotificationService } from "../../core/notificationService/notification-service";
 import { NoteService } from "../../core/service/note.service";
@@ -8,9 +8,11 @@ import { CreateSaveNoteRequestObject } from "../../dto/request/note/save-note-re
 import { NoteDto } from "../../dto/response/notes-dto";
 
 @Component({
-  selector: 'app-note',
-  templateUrl: './note.component.html',
-  styleUrls: ['./note.component.css']
+    selector: 'app-note',
+    templateUrl: './note.component.html',
+    styleUrls: ['./note.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NoteComponent implements OnInit {
   isPopupOpen = false;
@@ -36,7 +38,7 @@ export class NoteComponent implements OnInit {
   }
 
   @HostListener('document:keydown.escape', ['$event'])
-  handleEscape(event: KeyboardEvent): void {
+  handleEscape(event: Event): void {
     if (this.selectedNote) {
       this.selectedNote = null;
       this.newNoteMode = false;

@@ -1,117 +1,249 @@
-/*.calendar-wrapper {
+.calendar-page {
   display: flex;
-  justify-content: center;
-  padding: 20px;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0.5rem 0 1rem;
 }
 
-.calendar-card {
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  width: 100%;
-  max-width: 900px;
-  transition: all 0.3s ease-in-out;
-}
-
-  .calendar-card:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  }
-
-.calendar-header {
-  background: linear-gradient(90deg, #3f51b5, #2196f3);
-  color: white;
-  padding: 14px 20px;
-  font-size: 18px;
-  font-weight: 500;
+.page-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.25rem 0;
 }
 
-  .calendar-header i {
-    margin-right: 10px;
-  }
-
-.calendar-body {
-  padding: 12px;
-}*/
-
-/* FullCalendar Overrides */
-/*.fc .fc-toolbar-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: #333;
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12rem;
+  font-weight: 700;
+  color: #5a6b87;
+  margin-bottom: 0.4rem;
 }
 
-.fc .fc-daygrid-day-number {
-  font-weight: 500;
+.page-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1f2a3d;
 }
 
-.fc .fc-day-today {
-  background: #e3f2fd !important;
-}*/
+.card-panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
 
-/* Reduce overall calendar height */
-/*:host ::ng-deep .fc {
-  max-height: 650px;
-}*/
+.calendar-card-panel {
+  padding: 1.25rem;
+}
 
-/* Reduce day cell height */
-/*:host ::ng-deep .fc-daygrid-day {
-  min-height: 75px;
-}*/
+.calendar-toolbar-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
 
-/* Common event style */
-/*.fc .fc-event {
-  border-radius: 20px;
-  padding: 4px 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: white !important;
-  border: none !important;
-  transition: all 0.2s ease-in-out;
-}*/
+.calendar-toolbar-summary h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1f2a3d;
+}
 
-  /* Event type colors - distinct and visually appealing */
-  /*.fc .fc-event.Holiday {
-    background-color: #ff6f00 !important;*/ /* Vibrant Amber for Holidays */
-  /*}
+.calendar-toolbar-summary p {
+  margin: 0;
+  color: #718096;
+  font-size: 0.85rem;
+}
 
-  .fc .fc-event.Event {
-    background-color: #0288d1 !important;*/ /* Bright Blue for Events */
-  /*}
+.event-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #e8f1ff, #dfeeff);
+  color: #174ea6;
+  border: 1px solid rgba(23, 78, 166, 0.15);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
 
-  .fc .fc-event.Note {
-    background-color: #388e3c !important;*/ /* Forest Green for Notes */
-  /*}
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid #edf2f9;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
 
-  .fc .fc-event.Reminder {
-    background-color: #d81b60 !important;*/ /* Vivid Pink for Reminders */
-  /*}*/
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 
-  /* Hover effect */
-  /*.fc .fc-event:hover {
-    filter: brightness(1.1);
-    transform: scale(1.02);
-  }*/
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
 
+.legend-dot.meeting { background: #3788d8; }
+.legend-dot.reminder { background: #f59e0b; }
+.legend-dot.notes { background: #16a34a; }
+.legend-dot.event { background: #7c3aed; }
+.legend-dot.holiday { background: #64748b; }
 
 .calendar-container {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 20px;
+  width: 100%;
+  overflow-x: auto;
 }
 
-button {
-  margin-top: 10px;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
+.add-event-button,
+.calendar-card-panel .btn {
+  min-height: 46px;
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+}
+
+.add-event-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
   border: none;
-  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+}
+
+:host ::ng-deep .fc {
+  min-width: 720px;
+  min-height: 620px;
+  font-family: inherit;
+}
+
+:host ::ng-deep .fc-theme-standard td,
+:host ::ng-deep .fc-theme-standard th {
+  border-color: #edf2f7;
+}
+
+:host ::ng-deep .fc .fc-toolbar {
+  gap: 0.75rem;
+  padding: 0.15rem 0.15rem 1rem;
+}
+
+:host ::ng-deep .fc .fc-toolbar-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1f2a3d;
+}
+
+:host ::ng-deep .fc .fc-button {
+  min-height: 38px;
+  border: 1px solid #dfe7f4;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #475569;
+  box-shadow: none;
+  text-transform: capitalize;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+:host ::ng-deep .fc .fc-button:hover,
+:host ::ng-deep .fc .fc-button:focus {
+  background: #edf4ff;
+  border-color: #b9cff5;
+  color: #174ea6;
+  box-shadow: none;
+}
+
+:host ::ng-deep .fc .fc-button-primary:not(:disabled).fc-button-active,
+:host ::ng-deep .fc .fc-button-primary:not(:disabled):active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 0;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-number,
+:host ::ng-deep .fc .fc-timegrid-axis-cushion {
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-frame {
+  min-height: 92px;
+}
+
+:host ::ng-deep .fc .fc-day-today,
+:host ::ng-deep .fc .fc-timegrid-col.fc-day-today {
+  background: #eff6ff !important;
+}
+
+:host ::ng-deep .fc .fc-event {
+  border: none;
+  border-radius: 7px;
+  padding: 2px 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
   cursor: pointer;
 }
 
-  button:hover {
-    background-color: #0056b3;
+:host ::ng-deep .fc .fc-event:hover {
+  filter: brightness(0.96);
+}
+
+:host ::ng-deep .fc .fc-more-link {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .page-header,
+  .calendar-toolbar-summary {
+    align-items: flex-start;
   }
+
+  .page-header,
+  .calendar-toolbar-summary {
+    flex-direction: column;
+  }
+
+  .add-event-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .calendar-card-panel {
+    padding: 0.9rem;
+  }
+
+  :host ::ng-deep .fc {
+    min-width: 680px;
+  }
+}

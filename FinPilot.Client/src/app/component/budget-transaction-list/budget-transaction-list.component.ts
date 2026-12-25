@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TableColumn } from '../../core/component/data-table/data-table.component';
@@ -8,9 +8,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { GetBudgetTransactionListResponse } from '../../dto/response/get-budget-transaction-list-response';
 
 @Component({
-  selector: 'app-budget-transaction-list',
-  templateUrl: './budget-transaction-list.component.html',
-  styleUrls: ['./budget-transaction-list.component.css']
+    selector: 'app-budget-transaction-list',
+    templateUrl: './budget-transaction-list.component.html',
+    styleUrls: ['./budget-transaction-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetTransactionListComponent {
   columns: TableColumn[] = [

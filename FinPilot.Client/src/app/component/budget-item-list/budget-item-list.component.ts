@@ -1,10 +1,12 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { BudgetItemResponse } from '../../dto/response/get-budget-planner-response';
 
 @Component({
-  selector: 'app-budget-item-list',
-  templateUrl: './budget-item-list.component.html',
-  styleUrls: ['./budget-item-list.component.css']
+    selector: 'app-budget-item-list',
+    templateUrl: './budget-item-list.component.html',
+    styleUrls: ['./budget-item-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BudgetItemListComponent {
   @Input() budgetItems: BudgetItemResponse[] = [];

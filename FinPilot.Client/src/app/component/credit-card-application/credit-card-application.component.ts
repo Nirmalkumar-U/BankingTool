@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ClaimKey } from '../../constant/constant';
@@ -10,9 +10,11 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { CreateCreditCardApplicationRequestObject } from '../../dto/request/credit-card/credit-card-application-request';
 
 @Component({
-  selector: 'app-credit-card-application',
-  templateUrl: './credit-card-application.component.html',
-  styleUrls: ['./credit-card-application.component.css']
+    selector: 'app-credit-card-application',
+    templateUrl: './credit-card-application.component.html',
+    styleUrls: ['./credit-card-application.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreditCardApplicationComponent implements OnInit {
   applicationForm: FormGroup;

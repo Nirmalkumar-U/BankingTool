@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { isNullOrEmpty } from '../../core/commonFunction/common-function';
@@ -10,9 +10,10 @@ import { ResponseDto } from '../../dto/internal-dto/response-dto';
 import { BulkTransactionRequest, BulkTransactionRequestObject } from '../../dto/request/bulkTransaction/bulk-transaction-request';
 
 @Component({
-  selector: 'app-bulk-transaction',
-  templateUrl: './bulk-transaction.component.html',
-  styleUrls: ['./bulk-transaction.component.scss']
+    selector: 'app-bulk-transaction',
+    templateUrl: './bulk-transaction.component.html',
+    styleUrls: ['./bulk-transaction.component.scss'],
+    standalone: false
 })
 
 export class BulkTransactionComponent implements OnInit {
@@ -37,7 +38,8 @@ export class BulkTransactionComponent implements OnInit {
     private fb: FormBuilder,
     private bulkTransactionService: BulkTransactionService,
     private excelImportService: ExcelImportService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
     this.bulkTransactionForm = this.fb.group({
       transactions: this.fb.array([])
@@ -153,7 +155,6 @@ export class BulkTransactionComponent implements OnInit {
 
   addTransaction(): void {
     const budgetEntriesArray = this.fb.array([]);
-    this.addBudgetEntryToArray(budgetEntriesArray);
 
     const transactionGroup = this.fb.group({
       transactionCategory: ['', Validators.required],
@@ -245,11 +246,13 @@ export class BulkTransactionComponent implements OnInit {
 
   removeBudgetEntry(transactionIndex: number, budgetIndex: number): void {
     const budgetEntries = this.getBudgetEntries(transactionIndex);
-    if (budgetEntries.length > 1) {
+    if (budgetIndex >= 0 && budgetIndex < budgetEntries.length) {
       budgetEntries.removeAt(budgetIndex);
-    } else {
-      this.notificationService.show('At least one budget entry is required per transaction', 'warning');
     }
+  }
+
+  canAddBudgetEntry(transactionIndex: number): boolean {
+    return this.getBudgetEntries(transactionIndex).length < 8;
   }
 
   submitTransactions(): void {
@@ -343,18 +346,25 @@ export class BulkTransactionComponent implements OnInit {
     return this.bulkTransactionForm.valid && this.transactions.length > 0;
   }
 
-  async onExcelFileSelected(event: any): Promise<void> {
-    const file: File = event.target.files[0];
+  async onExcelFileSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file: File | undefined = input.files?.[0];
     if (!file) {
       return;
     }
 
     if (!this.isValidExcelFile(file)) {
-      this.notificationService.show('Please select a valid Excel file (.xlsx or .xls)', 'error');
+      this.notificationService.show('Please select a valid Excel file (.xlsx)', 'error');
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      this.notificationService.show('Excel file is too large. Maximum size is 10 MB.', 'error');
       return;
     }
 
     this.isExcelImporting = true;
+    this.changeDetectorRef.detectChanges();
 
     try {
       const result = await this.excelImportService.parseExcelFile(file);
@@ -363,7 +373,6 @@ export class BulkTransactionComponent implements OnInit {
         result.errors.forEach(error => {
           this.notificationService.show(error, 'error');
         });
-        this.isExcelImporting = false;
         return;
       }
 
@@ -386,17 +395,16 @@ export class BulkTransactionComponent implements OnInit {
       );
     } finally {
       this.isExcelImporting = false;
-      // Reset file input
-      event.target.value = '';
+      input.value = '';
+      this.changeDetectorRef.detectChanges();
     }
   }
 
   private isValidExcelFile(file: File): boolean {
     const validMimeTypes = [
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'application/vnd.ms-excel'
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     ];
-    const validExtensions = ['.xlsx', '.xls'];
+    const validExtensions = ['.xlsx'];
 
     const hasValidMimeType = validMimeTypes.includes(file.type);
     const hasValidExtension = validExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
@@ -429,15 +437,6 @@ export class BulkTransactionComponent implements OnInit {
       });
       budgetEntriesArray.push(budgetGroup as any);
     });
-
-    // If no budget entries, add at least one empty one
-    if (budgetEntriesArray.length === 0) {
-      const emptyBudgetGroup = this.fb.group({
-        budgetAccountId: ['', Validators.required],
-        budgetAmount: ['', [Validators.required, Validators.min(0.01)]]
-      });
-      budgetEntriesArray.push(emptyBudgetGroup as any);
-    }
 
     // Map Excel account and tag names to dropdown keys
     const mappedFromAccountId = this.mapValueToKey(

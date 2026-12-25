@@ -1,28 +1,43 @@
 <div class="modal-container">
-  <h2 mat-dialog-title>Add New Event</h2>
+  <div class="event-dialog-header">
+    <div>
+      <span class="eyebrow">Calendar</span>
+      <h2 mat-dialog-title>Add New Event</h2>
+    </div>
+  </div>
   <mat-dialog-content>
     <form #eventForm="ngForm" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="fill">
         <mat-label>Title</mat-label>
         <input matInput [(ngModel)]="newEvent.title" name="title" placeholder="Event Title" required>
-        <mat-error *ngIf="eventForm.controls['title']?.hasError('required')">Title is required</mat-error>
+        @if (eventForm.controls['title']?.hasError('required')) {
+          <mat-error>Title is required</mat-error>
+        }
       </mat-form-field>
-      <mat-form-field appearance="fill" *ngIf="!newEvent.isAllDay">
-        <mat-label>Start Date & Time</mat-label>
-        <input matInput [(ngModel)]="newEvent.startDateTime" name="startDateTime" type="datetime-local">
-      </mat-form-field>
-      <mat-form-field appearance="fill" *ngIf="newEvent.isAllDay">
-        <mat-label>Start Date</mat-label>
-        <input matInput [(ngModel)]="newEvent.startDate" name="startDate" type="date">
-      </mat-form-field>
-      <mat-form-field appearance="fill" *ngIf="!newEvent.isAllDay">
-        <mat-label>End Date & Time</mat-label>
-        <input matInput [(ngModel)]="newEvent.endDateTime" name="endDateTime" type="datetime-local">
-      </mat-form-field>
-      <mat-form-field appearance="fill" *ngIf="newEvent.isAllDay">
-        <mat-label>End Date</mat-label>
-        <input matInput [(ngModel)]="newEvent.endDate" name="endDate" type="date">
-      </mat-form-field>
+      @if (!newEvent.isAllDay) {
+        <mat-form-field appearance="fill">
+          <mat-label>Start Date & Time</mat-label>
+          <input matInput [(ngModel)]="newEvent.startDateTime" name="startDateTime" type="datetime-local">
+        </mat-form-field>
+      }
+      @if (newEvent.isAllDay) {
+        <mat-form-field appearance="fill">
+          <mat-label>Start Date</mat-label>
+          <input matInput [(ngModel)]="newEvent.startDate" name="startDate" type="date">
+        </mat-form-field>
+      }
+      @if (!newEvent.isAllDay) {
+        <mat-form-field appearance="fill">
+          <mat-label>End Date & Time</mat-label>
+          <input matInput [(ngModel)]="newEvent.endDateTime" name="endDateTime" type="datetime-local">
+        </mat-form-field>
+      }
+      @if (newEvent.isAllDay) {
+        <mat-form-field appearance="fill">
+          <mat-label>End Date</mat-label>
+          <input matInput [(ngModel)]="newEvent.endDate" name="endDate" type="date">
+        </mat-form-field>
+      }
       <mat-form-field appearance="fill">
         <mat-label>Event Type</mat-label>
         <mat-select [(ngModel)]="newEvent.eventType" name="eventType" required>
@@ -32,7 +47,9 @@
           <mat-option value="event">Event</mat-option>
           <mat-option value="holiday">Holiday</mat-option>
         </mat-select>
-        <mat-error *ngIf="eventForm.controls['eventType']?.hasError('required')">Event Type is required</mat-error>
+        @if (eventForm.controls['eventType']?.hasError('required')) {
+          <mat-error>Event Type is required</mat-error>
+        }
       </mat-form-field>
       <mat-form-field appearance="fill">
         <mat-label>Description</mat-label>
